@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Two rules in the `Views` section of `lib/templates/app/CLAUDE.md.tt`. Style with Tailwind classes or a component. Write a custom CSS rule only when no class can reach the element, and use `@apply` in it.
 - The repo's `CLAUDE.md` imports this file, so the rules apply to the gem too.
+### Changed
+- `busy_text:` on `Whose::ButtonComponent` is now `submits_with:`, the name of Turbo's `data-turbo-submits-with`.
 
 ## [0.3.1] - 2026-11-29
 ### Added

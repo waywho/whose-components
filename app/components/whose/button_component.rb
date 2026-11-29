@@ -15,7 +15,7 @@ class Whose::ButtonComponent < ViewComponent::Base
     md: "px-4 py-2 text-base"
   }.freeze
 
-  def initialize(variant: :primary, size: :md, href: nil, type: "button", disabled: false, full: false, busy_text: nil, **html_attributes)
+  def initialize(variant: :primary, size: :md, href: nil, type: "button", disabled: false, full: false, submits_with: nil, **html_attributes)
     @variant = variant.to_sym
     @size = size.to_sym
     raise ArgumentError, "Unknown variant: #{variant.inspect}." unless VARIANT_CLASSES.key?(@variant)
@@ -25,7 +25,7 @@ class Whose::ButtonComponent < ViewComponent::Base
     @type = type
     @disabled = disabled
     @full = full
-    @html_attributes = busy_text ? html_attributes.deep_merge(data: { turbo_submits_with: busy_text }) : html_attributes
+    @html_attributes = submits_with ? html_attributes.deep_merge(data: { turbo_submits_with: submits_with }) : html_attributes
   end
 
   def attributes
