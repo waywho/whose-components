@@ -142,8 +142,8 @@ remove it. Never add `sleep`, a longer wait, or a retry.
 - Show the user that a part loads:
   - A frame with `src:` and `loading: :lazy` holds a `skeleton_component` until
     its content arrives.
-  - A submit button gets `busy_text:`, for example
-    `button_component(type: "submit", busy_text: "Saving…")`.
+  - A submit button gets `submits_with:`, for example
+    `button_component(type: "submit", submits_with: "Saving…")`.
   - A frame dims while it loads. The theme does this, so add no markup for it.
 
 ## Ruby style
