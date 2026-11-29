@@ -6,10 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.3.1] - 2026-11-29
 ### Added
 - `publish.yml` publishes the gem to RubyGems on each `v*` tag push. The deploy key pushes the release tag, so the push starts the workflow.
 - `publish.yml` also runs by hand with a tag input. This publishes `v0.3.0`, which the first publish missed.
 - A rule in the `Pull requests` section of `CLAUDE.md`: a new component or a new option on a component gets the `patch` label, although it is a new feature.
+- `Whose::SkeletonComponent` and the `skeleton_component` helper: pulsing bars (3 by default, set with `lines:`) with `role="status"` and a "Loading" label. No pulse when the user asks for reduced motion.
+- `busy_text:` on `Whose::ButtonComponent`. It sets `data-turbo-submits-with`, so Turbo shows the text on a submit button while the form sends.
+- A `turbo-frame` with `aria-busy="true"` dims to 60% opacity in `engine.css`.
+- A `Turbo` section in the app template's `CLAUDE.md.tt`: use frames and streams for partial updates, and show a loading state.
 ### Changed
 - `release.yml` only releases and tags. It has no publish step and no `id-token` permission.
 - The publish uses `rubygems/configure-rubygems-credentials@v2.2.0` with `owner` from the `RUBYGEMS_OWNER_ID` repository variable. RubyGems needs the owner for the first push of a new gem.
@@ -61,7 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/waywho/whose-components/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/waywho/whose-components/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/waywho/whose-components/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/waywho/whose-components/compare/v0.1.0...v0.2.0
