@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `publish.yml` publishes the gem to RubyGems on each `v*` tag push. The deploy key pushes the release tag, so the push starts the workflow.
 - `publish.yml` also runs by hand with a tag input. This publishes `v0.3.0`, which the first publish missed.
+- A rule in the `Pull requests` section of `CLAUDE.md`: a new component or a new option on a component gets the `patch` label, although it is a new feature.
 ### Changed
 - `release.yml` only releases and tags. It has no publish step and no `id-token` permission.
 - The publish uses `rubygems/configure-rubygems-credentials@v2.2.0` with `owner` from the `RUBYGEMS_OWNER_ID` repository variable. RubyGems needs the owner for the first push of a new gem.
