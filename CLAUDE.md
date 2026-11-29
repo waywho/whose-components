@@ -96,5 +96,7 @@ To add a Stimulus Components package:
   `.github/pull_request_template.md`. A pull request that releases gets
   exactly one `major`, `minor` or `patch` label. A pull request that does not
   release gets no release label.
+- A new component or a new option on a component gets the `patch` label,
+  although it is a new feature.
 
 @lib/templates/app/CLAUDE.md.tt
