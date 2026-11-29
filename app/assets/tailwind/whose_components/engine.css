@@ -89,8 +89,7 @@
   }
 
   turbo-frame[aria-busy="true"] {
-    opacity: 0.6;
-    transition: opacity 150ms;
+    @apply opacity-60 transition-opacity duration-150;
   }
 }
 
