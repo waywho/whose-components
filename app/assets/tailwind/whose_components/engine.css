@@ -87,6 +87,11 @@
   .field_with_errors {
     @apply contents;
   }
+
+  turbo-frame[aria-busy="true"] {
+    opacity: 0.6;
+    transition: opacity 150ms;
+  }
 }
 
 @layer components {

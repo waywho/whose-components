@@ -98,6 +98,24 @@ class Whose::ButtonComponentTest < ViewComponent::TestCase
     assert_no_selector "a[aria-disabled]"
   end
 
+  def test_button_shows_busy_text_while_turbo_submits
+    render_inline(Whose::ButtonComponent.new(type: "submit", busy_text: "Saving…")) { "Save" }
+
+    assert_selector "button[type=submit][data-turbo-submits-with='Saving…']", text: "Save"
+  end
+
+  def test_button_without_busy_text_has_no_turbo_submits_with
+    render_inline(Whose::ButtonComponent.new(type: "submit")) { "Save" }
+
+    assert_no_selector "button[data-turbo-submits-with]"
+  end
+
+  def test_button_keeps_given_data_next_to_busy_text
+    render_inline(Whose::ButtonComponent.new(type: "submit", busy_text: "Saving…", data: { turbo_confirm: "Sure?" })) { "Save" }
+
+    assert_selector "button[data-turbo-confirm='Sure?'][data-turbo-submits-with='Saving…']"
+  end
+
   def test_button_rejects_unknown_variant
     assert_raises(ArgumentError) { Whose::ButtonComponent.new(variant: :huge) }
   end

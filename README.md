@@ -85,7 +85,7 @@ Each component has a view helper. The helper name is the component class name in
 - `button_component`, `link_component`, `badge_component`, `card_component`
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`
-- `nav_component`, `nav_item_component`, `pagination_component`
+- `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
 
 ```erb
 <%= card_component do |card| %>
