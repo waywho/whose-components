@@ -128,6 +128,19 @@ remove it. Never add `sleep`, a longer wait, or a retry.
   for example `app/components/nav_component/nav_component.en.yml`. Read it with
   `t(".key")`. Text that is not part of a component goes in `config/locales/`.
 
+## Turbo
+
+- When an action changes only part of a page, update only that part. Use
+  `turbo_frame_tag` for a part that a link or a form replaces, and a
+  `turbo_stream` response for a change to one or more parts after a submit.
+  Use a full page load only when most of the page changes.
+- Show the user that a part loads:
+  - A frame with `src:` and `loading: :lazy` holds a `skeleton_component` until
+    its content arrives.
+  - A submit button gets `busy_text:`, for example
+    `button_component(type: "submit", busy_text: "Saving…")`.
+  - A frame dims while it loads. The theme does this, so add no markup for it.
+
 ## Ruby style
 
 - Every Ruby file starts with `# frozen_string_literal: true`.
