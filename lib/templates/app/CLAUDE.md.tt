@@ -127,6 +127,11 @@ remove it. Never add `sleep`, a longer wait, or a retry.
 - A component's own text goes in a sidecar locale file next to the component,
   for example `app/components/nav_component/nav_component.en.yml`. Read it with
   `t(".key")`. Text that is not part of a component goes in `config/locales/`.
+- Style with Tailwind classes in the markup, or with a whose-components
+  component. Write a custom CSS rule only when no class can reach the element,
+  such as a tag or an attribute selector (`turbo-frame[aria-busy="true"]`).
+- In a custom CSS rule, use Tailwind `@apply`. Do not write plain CSS
+  properties.
 
 ## Ruby style
 
