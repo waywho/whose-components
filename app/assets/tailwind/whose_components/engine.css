@@ -84,12 +84,8 @@
     @apply scheme-light-dark accent-accent;
   }
 
-  *, ::before, ::after {
-    @apply motion-reduce:transition-none;
-  }
-
   ::selection {
-    @apply bg-accent text-on-accent;
+    @apply bg-accent-soft text-fg;
   }
 
   button, [role="button"], summary, label[for], select {
@@ -111,6 +107,15 @@
 
   turbo-frame[aria-busy="true"] {
     @apply opacity-60 transition-opacity duration-150;
+  }
+}
+
+/* Outside every layer, so it beats utilities such as transition-colors. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
