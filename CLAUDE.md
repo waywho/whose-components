@@ -98,5 +98,7 @@ To add a Stimulus Components package:
   release gets no release label.
 - A new component or a new option on a component gets the `patch` label,
   although it is a new feature.
+- Do not edit `CHANGELOG.md`. Write the changes under the headings of the pull
+  request description. The release workflow copies them into the changelog.
 
 @lib/templates/app/CLAUDE.md.tt
