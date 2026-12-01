@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Base rules in `engine.css`: a pointer cursor on buttons, `summary`, `select` and `label[for]`, and a `not-allowed` cursor on disabled controls.
+- `color-scheme: light dark`, so scrollbars and native inputs follow dark mode. Checkboxes, radios and ranges use the accent color.
+- Selected text uses the accent colors, and headings use balanced line wrap.
+- No transitions when the user asks for reduced motion.
 
 ## [0.4.0] - 2026-12-01
 ### Added

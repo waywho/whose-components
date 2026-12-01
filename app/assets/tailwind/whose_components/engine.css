@@ -80,8 +80,29 @@
 }
 
 @layer base {
+  :root {
+    @apply scheme-light-dark accent-accent;
+  }
+
+  *, ::before, ::after {
+    @apply motion-reduce:transition-none;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  button, [role="button"], summary, label[for], select {
+    @apply cursor-pointer;
+  }
+
+  :disabled {
+    @apply cursor-not-allowed;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--whose-font-display);
+    @apply text-balance;
   }
 
   .field_with_errors {
