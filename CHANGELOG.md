@@ -6,11 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-01
 ### Added
 - Two rules in the `Views` section of `lib/templates/app/CLAUDE.md.tt`. Style with Tailwind classes or a component. Write a custom CSS rule only when no class can reach the element, and use `@apply` in it.
 - The repo's `CLAUDE.md` imports this file, so the rules apply to the gem too.
 ### Changed
 - `busy_text:` on `Whose::ButtonComponent` is now `submits_with:`, the name of Turbo's `data-turbo-submits-with`.
+- Rename busy_text to submits_with on ButtonComponent
 
 ## [0.3.1] - 2026-11-29
 ### Added
@@ -72,7 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/waywho/whose-components/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/waywho/whose-components/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/waywho/whose-components/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/waywho/whose-components/compare/v0.2.0...v0.2.1
