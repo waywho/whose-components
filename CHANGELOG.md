@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-01
+### Added
+- A pointer cursor on `button`, `[role=button]`, `summary`, `select` and `label[for]`, and a `not-allowed` cursor on `:disabled`.
+- `color-scheme: light dark` on `:root`, so scrollbars and native inputs follow dark mode.
+- `accent-color` from the theme accent for checkboxes, radios and ranges.
+- Selected text uses `bg-accent-soft` and `text-fg`. Headings use `text-balance`.
+- When the user asks for reduced motion, transitions and animations end almost at once. The rule is outside every CSS layer, so it also stops utilities such as `transition-colors`.
+- A rule in the `Pull requests` section of `CLAUDE.md`: do not edit `CHANGELOG.md`. Write the changes under the headings of the pull request description.
+
 ## [0.4.0] - 2026-12-01
 ### Added
 - Two rules in the `Views` section of `lib/templates/app/CLAUDE.md.tt`. Style with Tailwind classes or a component. Write a custom CSS rule only when no class can reach the element, and use `@apply` in it.
@@ -75,7 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/waywho/whose-components/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/waywho/whose-components/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/waywho/whose-components/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/waywho/whose-components/compare/v0.2.1...v0.3.0
