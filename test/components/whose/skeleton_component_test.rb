@@ -24,7 +24,13 @@ class Whose::SkeletonComponentTest < ViewComponent::TestCase
   def test_skeleton_pulses_only_without_reduced_motion
     render_inline(Whose::SkeletonComponent.new)
 
-    assert_selector "[role=status] > div.motion-safe\\:animate-pulse.bg-subtle", count: 3
+    assert_selector "[role=status] > div.motion-safe\\:animate-pulse", count: 3
+  end
+
+  def test_skeleton_lines_use_the_border_color
+    render_inline(Whose::SkeletonComponent.new)
+
+    assert_selector "[role=status] > div.bg-border", count: 3
   end
 
   def test_skeleton_passes_html_attributes
