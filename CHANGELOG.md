@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-02
+### Changed
+- The lines of `Whose::SkeletonComponent` use `bg-border` in place of `bg-subtle`. In the default theme this is stone-200 in light mode and stone-700 in dark mode.
+- On the hub apps page, the `bg-subtle` lines were almost the same color as the page background.
+- Tests: a new test checks the `bg-border` class. The pulse test now checks only the pulse class.
+- The Lookbook preview "in a card" shows the lines clearly in light mode and in dark mode.
+
 ## [0.4.1] - 2026-12-01
 ### Added
 - A pointer cursor on `button`, `[role=button]`, `summary`, `select` and `label[for]`, and a `not-allowed` cursor on `:disabled`.
@@ -84,7 +91,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/waywho/whose-components/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/waywho/whose-components/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/waywho/whose-components/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/waywho/whose-components/compare/v0.3.0...v0.3.1
