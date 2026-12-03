@@ -27,10 +27,10 @@ class Whose::SkeletonComponentTest < ViewComponent::TestCase
     assert_selector "[role=status] > div.motion-safe\\:animate-pulse", count: 3
   end
 
-  def test_skeleton_lines_use_the_border_color
-    render_inline(Whose::SkeletonComponent.new)
+  def test_skeleton_lines_and_fields_use_the_skeleton_color
+    render_inline(Whose::SkeletonComponent.new(lines: 1, fields: 1))
 
-    assert_selector "[role=status] > div.bg-border", count: 3
+    assert_selector "[role=status] div.bg-skeleton", count: 3
   end
 
   def test_skeleton_passes_html_attributes
@@ -41,5 +41,45 @@ class Whose::SkeletonComponentTest < ViewComponent::TestCase
 
   def test_skeleton_rejects_fewer_than_one_line
     assert_raises(ArgumentError) { Whose::SkeletonComponent.new(lines: 0) }
+  end
+
+  def test_skeleton_renders_given_number_of_fields_in_place_of_lines
+    render_inline(Whose::SkeletonComponent.new(fields: 2))
+
+    assert_selector "[role=status] > div", count: 2
+    assert_selector "[role=status] > div > div", count: 4
+  end
+
+  def test_skeleton_field_has_the_box_of_a_text_field
+    render_inline(Whose::SkeletonComponent.new(fields: 1))
+
+    assert_selector "[role=status] > div > div.border.px-3.py-2.bg-skeleton.motion-safe\\:animate-pulse", count: 1
+  end
+
+  def test_skeleton_renders_lines_and_then_fields
+    render_inline(Whose::SkeletonComponent.new(lines: 1, fields: 1))
+
+    assert_selector "[role=status] > div:first-child.h-4"
+    assert_selector "[role=status] > div:last-child > div", count: 2
+    assert_selector "[role=status] > div", count: 2
+  end
+
+  def test_skeleton_rejects_fewer_than_one_field
+    assert_raises(ArgumentError) { Whose::SkeletonComponent.new(fields: 0) }
+  end
+
+  def test_card_skeleton_draws_a_card_with_a_heading_bar_above_its_lines_and_fields
+    render_inline(Whose::SkeletonComponent.new(card: true, lines: 1, fields: 1))
+
+    assert_selector "[role=status].rounded-box.border.bg-surface", count: 1
+    assert_selector "[role=status] > div.border-b > div.bg-skeleton", count: 1
+    assert_selector "[role=status] > div.p-4 > div", count: 2
+  end
+
+  def test_card_skeleton_pulses_as_one
+    render_inline(Whose::SkeletonComponent.new(card: true, lines: 1, fields: 1))
+
+    assert_selector "[role=status].motion-safe\\:animate-pulse"
+    assert_no_selector "[role=status] .motion-safe\\:animate-pulse"
   end
 end

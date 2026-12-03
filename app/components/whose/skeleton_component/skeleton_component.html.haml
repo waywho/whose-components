@@ -1,3 +1,7 @@
 %div{ attributes }
-  - @lines.times do
-    %div{ class: Whose::SkeletonComponent::LINE_CLASSES }
+  - if @card
+    %div{ class: Whose::SkeletonComponent::CARD_HEADER_CLASSES }
+      %div{ class: bar(Whose::SkeletonComponent::CARD_HEADING_CLASSES) }= " "
+    %div{ class: Whose::SkeletonComponent::CARD_BODY_CLASSES }= bars
+  - else
+    = bars

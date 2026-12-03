@@ -18,6 +18,7 @@
   --whose-fg: var(--color-stone-900);
   --whose-muted: var(--color-stone-500);
   --whose-border: var(--color-stone-200);
+  --whose-skeleton: var(--whose-border);
   --whose-accent: var(--color-indigo-600);
   --whose-on-accent: var(--color-white);
   --whose-accent-soft: var(--color-indigo-100);
@@ -63,6 +64,7 @@
   --color-fg: var(--whose-fg);
   --color-muted: var(--whose-muted);
   --color-border: var(--whose-border);
+  --color-skeleton: var(--whose-skeleton);
   --color-accent: var(--whose-accent);
   --color-on-accent: var(--whose-on-accent);
   --color-accent-soft: var(--whose-accent-soft);

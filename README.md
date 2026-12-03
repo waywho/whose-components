@@ -167,6 +167,7 @@ The theme tokens are CSS variables with the prefix `--whose-`, defined in `:root
 
 - Colours: `--whose-canvas`, `--whose-surface`, `--whose-subtle`, `--whose-fg`, `--whose-muted`, `--whose-border`, `--whose-accent`, `--whose-on-accent`, `--whose-accent-soft`, `--whose-accent-text`
 - Status colours: `--whose-positive`, `--whose-negative` and `--whose-warning`, each with a `-soft` variant
+- `--whose-skeleton`: the colour of the `skeleton_component` bars. It is `--whose-border` unless the theme sets it.
 - `--whose-radius`
 - Fonts: `--whose-font-sans`, `--whose-font-display`
 
