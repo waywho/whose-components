@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-03
+### Added
+- `skeleton_component(fields: 1)` draws a form field shape: a label bar one third wide and a bar with the box of a text field. The field shape is 66 px high, the same as a real text field with its label. The page sets the width with a class when its field is narrower.
+- `lines:` and `fields:` work together. The lines come first. Without either option, the skeleton draws 3 lines, as before.
+- `skeleton_component(card: true, ...)` draws the card border, the heading divider and a heading bar around the lines and fields. The whole card pulses as one, so the border and the bars fade together.
+- The theme variable `--whose-skeleton` and the `bg-skeleton` class. It is `--whose-border` unless the theme sets it.
+- Lookbook previews "one field" and "card".
+### Changed
+- The skeleton bars use `bg-skeleton` in place of `bg-border`. With the default theme they look the same.
+- Hub will use `skeleton_component(card: true, lines: 1, fields: 1)` for the Secrets card of the app page. The old skeleton had 2 thin lines inside the card, and the card grew when the secrets arrived.
+- Tests: 6 new component tests for `fields:`, `card:` and the colour. The test "lines use the border color" is replaced by "lines and fields use the skeleton color".
+
 ## [0.4.2] - 2026-12-02
 ### Changed
 - The lines of `Whose::SkeletonComponent` use `bg-border` in place of `bg-subtle`. In the default theme this is stone-200 in light mode and stone-700 in dark mode.
@@ -91,7 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/waywho/whose-components/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/waywho/whose-components/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/waywho/whose-components/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/waywho/whose-components/compare/v0.3.1...v0.4.0
