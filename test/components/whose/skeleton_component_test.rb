@@ -33,6 +33,14 @@ class Whose::SkeletonComponentTest < ViewComponent::TestCase
     assert_selector "[role=status] div.bg-skeleton", count: 3
   end
 
+  def test_skeleton_and_card_skeleton_stay_hidden_for_300ms_so_a_fast_load_shows_no_flash
+    render_inline(Whose::SkeletonComponent.new)
+    assert_selector "[role=status].starting\\:invisible.delay-300.transition-\\[visibility\\]"
+
+    render_inline(Whose::SkeletonComponent.new(card: true))
+    assert_selector "[role=status].starting\\:invisible.delay-300.transition-\\[visibility\\].motion-safe\\:animate-pulse"
+  end
+
   def test_skeleton_passes_html_attributes
     render_inline(Whose::SkeletonComponent.new(id: "posts", class: "mt-4"))
 
