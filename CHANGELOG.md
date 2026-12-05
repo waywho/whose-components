@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-05
+### Changed
+- The skeleton and the card skeleton get `transition-[visibility] delay-300 starting:invisible`. The `@starting-style` rule hides the skeleton when it enters the page. The visibility transition then shows it after 300 ms.
+- The pulse animation still runs. A headless Chrome check showed the skeleton hidden at 100 ms and visible at 600 ms, also with `animate-pulse`.
+- Tests: a new component test checks the three classes on the skeleton and on the card skeleton.
+### Fixed
+- A lazy frame that loads fast no longer shows a skeleton for a moment before its content.
+
 ## [0.4.3] - 2026-12-03
 ### Added
 - `skeleton_component(fields: 1)` draws a form field shape: a label bar one third wide and a bar with the box of a text field. The field shape is 66 px high, the same as a real text field with its label. The page sets the width with a class when its field is narrower.
@@ -103,7 +111,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.4...HEAD
+[0.4.4]: https://github.com/waywho/whose-components/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/waywho/whose-components/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/waywho/whose-components/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/waywho/whose-components/compare/v0.4.0...v0.4.1
