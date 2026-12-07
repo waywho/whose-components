@@ -62,6 +62,11 @@ the end. The only difference: the Commands above replace the app commands.
   `bg-stone-200`.
 - When only some components need a gem, such as Pagy, the gem does not depend
   on it. The app adds it, and the component raises a clear error without it.
+- Test a component with a component test in `test/components/whose/`. Do not
+  add a system test for a component that has component tests (owner,
+  2026-12-07). The system tests in `test/system/whose/` are only for a
+  component with behaviour that needs JavaScript in a browser, such as the
+  modal, the offcanvas, the nav and the flash.
 
 ### Behaviour and JavaScript
 
