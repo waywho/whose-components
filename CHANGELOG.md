@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-07
+### Added
+- `Whose::TableComponent` (`table_component`): a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, and the default is `auto`. A table with no header raises `ArgumentError`.
+- `Whose::TableRowComponent` (`table_row_component`): one row with `with_cell` slots. A row is a subgrid over all columns, so its cells line up with the headers. The row is a real box, so it can have its own border and hover colour. An app can render one row alone in a Turbo Stream.
+- The rows are the content of the table, in an element with the `id` of the table. `turbo_stream.prepend "actions", action` adds a row.
+- `table_component(pagy:, item_name:)` shows one `pagination_component` above the rows, in an element with the id `<table id>_pagination`. A Turbo Stream can replace it there.
+- `table_component(pagination: :bottom)` puts the pagination below the rows, and `pagination: :both` puts it above and below. The default is `:top`. The one below the rows has the id `<table id>_pagination_bottom`. An unknown value raises `ArgumentError`.
+- `table_component(empty: "No actions yet.")` shows the text when the table has no row. CSS shows it, also after a Turbo Stream removes the last row.
+- `pagination_component(item_name: "action")`: the name of one item for the count text.
+- Lookbook previews for the table ("default", "pagination", "empty") and for the row. The "pagination" preview takes two params in Lookbook: the place (`top`, `bottom`, `both`) and the item count.
+### Changed
+- `Whose::PaginationComponent` shows the count text of Pagy on the left. Examples: "5 actions" and "actions 21-30 of 95 in total", after the first word of Pagy. The page links are on the right.
+- `Whose::PaginationComponent` now renders also when there is one page. It then shows the count and no page links. Before, it rendered nothing.
+- Tests: 15 new component tests and 4 system tests. A system test checks in a browser that the cells of each row start where their header starts. I removed the test "renders nothing for one page", because the component now shows the count there.
+### Security
+- The pagination component escapes `item_name`, because Pagy puts it into HTML without an escape.
+
 ## [0.4.4] - 2026-12-05
 ### Changed
 - The skeleton and the card skeleton get `transition-[visibility] delay-300 starting:invisible`. The `@starting-style` rule hides the skeleton when it enters the page. The visibility transition then shows it after 300 ms.
@@ -111,7 +128,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.4...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.5...HEAD
+[0.4.5]: https://github.com/waywho/whose-components/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/waywho/whose-components/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/waywho/whose-components/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/waywho/whose-components/compare/v0.4.1...v0.4.2
