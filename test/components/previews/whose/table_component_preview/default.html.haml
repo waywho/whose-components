@@ -1,0 +1,6 @@
+= table_component(id: "actions") do |table|
+  - table.with_header("Status")
+  - table.with_header("Action", width: "minmax(0, 2fr)")
+  - table.with_header("Who", width: "minmax(0, 1fr)")
+  - table.with_header
+  = render "whose/table_component_preview/rows"

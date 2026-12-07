@@ -86,6 +86,7 @@ Each component has a view helper. The helper name is the component class name in
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
+- `table_component`, `table_row_component`
 
 ```erb
 <%= card_component do |card| %>
@@ -185,7 +186,34 @@ To change a token, set it in `app/assets/tailwind/application.css`, after the im
 Dark mode sets its own `--whose-accent`. To change the accent in dark mode too, set it again inside `@media (prefers-color-scheme: dark)`.
 
 ## Pagination
-`pagination_component(pagy: @pagy)` renders `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile. The component renders nothing when there is only one page.
+`pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.
+
+- The count text is on the left, for example "Displaying 5 actions" or "Displaying actions 21-30 of 95 in total". Give `item_name:` in the singular. Without it, the text says "items".
+- The page links are on the right. The component shows them only when there is more than one page.
+
+## Table
+`table_component` is a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, such as `minmax(0, 2fr)`, and the default is `auto`. A table with no header raises `ArgumentError`.
+
+```haml
+= table_component(id: "actions", pagy: @pagy, item_name: "action", empty: "No actions yet.") do |table|
+  - table.with_header "Status"
+  - table.with_header "Action", width: "minmax(0, 2fr)"
+  - table.with_header
+  = render @actions
+```
+
+```haml
+-# locals: (action:)
+= table_row_component(id: dom_id(action)) do |row|
+  - row.with_cell action.status
+  - row.with_cell action.title
+  - row.with_cell(class: "text-right") { link_component(href: edit_action_path(action)) { "Edit" } }
+```
+
+- The rows are the content of the table. Render each row with `table_row_component`, in the page or alone in a Turbo Stream. A row is a subgrid, so its cells line up with the headers.
+- The rows are in an element with the `id` of the table, so `turbo_stream.prepend "actions", action` adds a row.
+- With `pagy:`, the table shows one `pagination_component` above the rows, in an element with the id `actions_pagination`. A Turbo Stream can replace it there.
+- `empty:` is the text for a table with no row. CSS shows it, also after a Turbo Stream removes the last row.
 
 ## Development
 The `docs/` folder holds the docs app. It shows each component in Lookbook, and the gem's tests run against it.

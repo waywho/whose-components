@@ -1,0 +1,16 @@
+-# locals: ()
+= table_row_component(id: "action_1") do |row|
+  - row.with_cell { badge_component(variant: :positive) { "Done" } }
+  - row.with_cell("List Launchd on a directory of European software, with a long title that wraps to a second line")
+  - row.with_cell("Alice Smith")
+  - row.with_cell(class: "text-right") { button_component(variant: :secondary, size: :sm) { "Edit" } }
+= table_row_component(id: "action_2") do |row|
+  - row.with_cell { badge_component { "To do" } }
+  - row.with_cell("Post in the weekly thread")
+  - row.with_cell("Bob Jones")
+  - row.with_cell(class: "text-right") { button_component(variant: :secondary, size: :sm) { "Edit" } }
+= table_row_component(id: "action_3") do |row|
+  - row.with_cell { badge_component(variant: :accent) { "Doing" } }
+  - row.with_cell("Email the partner")
+  - row.with_cell
+  - row.with_cell(class: "text-right") { button_component(variant: :secondary, size: :sm) { "Edit" } }
