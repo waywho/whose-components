@@ -86,7 +86,7 @@ Each component has a view helper. The helper name is the component class name in
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
-- `table_component`, `table_row_component`
+- `table_component`, `table_row_component`, `message_component`
 
 ```erb
 <%= card_component do |card| %>
@@ -221,6 +221,19 @@ Use these spacing steps for `gap`, padding and margin in an app view:
 | `4` | 16px | paragraphs and fields in a card, card padding, cards in a list |
 | `6` | 24px | cards on a page |
 | `8` | 32px | blocks in a section |
+
+## Messages
+`message_component` shows a message box in the page, with an icon and your text. The message stays until the page changes.
+
+```haml
+= message_component(variant: :warning) do
+  The app keeps its data in the browser.
+```
+
+- `variant:` is `:neutral` (default), `:positive`, `:negative` or `:warning`. An unknown variant raises `ArgumentError`.
+- The block is the content. With no content, the component renders nothing.
+- A `:negative` message has `role="alert"`. The other variants have `role="status"`.
+- Use `flash_component` for a toast after an action. Use `message_component` for a message that stays in the page.
 
 ## Pagination
 `pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.

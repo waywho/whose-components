@@ -20,19 +20,19 @@ class Whose::ComponentGeneratorTest < Rails::Generators::TestCase
   end
 
   test "adds the whose namespace to the component" do
-    run_generator %w[Message]
+    run_generator %w[Avatar]
 
-    assert_file "app/components/whose/message_component.rb", /class Whose::MessageComponent < ViewComponent::Base/
-    assert_file "app/components/whose/message_component/message_component.html.haml"
-    assert_file "test/components/whose/message_component_test.rb"
-    assert_file "test/components/previews/whose/message_component_preview.rb"
-    assert_no_file "app/components/whose/message_component/message_component_controller.js"
+    assert_file "app/components/whose/avatar_component.rb", /class Whose::AvatarComponent < ViewComponent::Base/
+    assert_file "app/components/whose/avatar_component/avatar_component.html.haml"
+    assert_file "test/components/whose/avatar_component_test.rb"
+    assert_file "test/components/previews/whose/avatar_component_preview.rb"
+    assert_no_file "app/components/whose/avatar_component/avatar_component_controller.js"
   end
 
   test "does not add the namespace twice" do
-    run_generator %w[Whose::Message]
+    run_generator %w[Whose::Avatar]
 
-    assert_file "app/components/whose/message_component.rb"
+    assert_file "app/components/whose/avatar_component.rb"
     assert_no_directory "app/components/whose/whose"
   end
 
@@ -46,24 +46,24 @@ class Whose::ComponentGeneratorTest < Rails::Generators::TestCase
   end
 
   test "passes view component flags on" do
-    run_generator %w[Message --locale --skip-preview]
+    run_generator %w[Avatar --locale --skip-preview]
 
-    assert_file "app/components/whose/message_component/message_component.yml"
-    assert_no_file "test/components/previews/whose/message_component_preview.rb"
+    assert_file "app/components/whose/avatar_component/avatar_component.yml"
+    assert_no_file "test/components/previews/whose/avatar_component_preview.rb"
   end
 
   test "writes a call method and no template with the call option" do
-    run_generator %w[Message --call]
+    run_generator %w[Avatar --call]
 
-    assert_file "app/components/whose/message_component.rb", /def call/
-    assert_no_file "app/components/whose/message_component/message_component.html.haml"
+    assert_file "app/components/whose/avatar_component.rb", /def call/
+    assert_no_file "app/components/whose/avatar_component/avatar_component.html.haml"
   end
 
   test "writes an inline haml template with the inline option" do
-    run_generator %w[Message --inline]
+    run_generator %w[Avatar --inline]
 
-    assert_file "app/components/whose/message_component.rb", /haml_template <<~HAML/
-    assert_no_file "app/components/whose/message_component/message_component.html.haml"
+    assert_file "app/components/whose/avatar_component.rb", /haml_template <<~HAML/
+    assert_no_file "app/components/whose/avatar_component/avatar_component.html.haml"
   end
 
   test "adds a whose stimulus controller with the stimulus option" do

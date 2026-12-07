@@ -21,7 +21,7 @@ bin/setup --skip-server                # Install gems, build the CSS, prepare th
 bin/rails test                         # Run the gem's tests, with the docs app in docs/
 bin/rails test test/system             # Run the system tests
 bin/rails test test/components/whose/button_component_test.rb:12   # Run one test
-bin/rails generate whose:component Message --stimulus   # Add Whose::MessageComponent
+bin/rails generate whose:component Avatar --stimulus    # Add Whose::AvatarComponent
 bin/rubocop -A                         # Fix style
 bin/dev                                # Start the docs app, with Lookbook at /lookbook
 bin/rails restart                      # Restart the running docs app server, for example after a change in lib/
