@@ -212,6 +212,7 @@ Use these spacing steps for `gap`, padding and margin in an app view:
 
 - The count text is on the left, for example "Displaying 5 actions" or "Displaying actions 21-30 of 95 in total". Give `item_name:` in the singular. Without it, the text says "items".
 - The page links are on the right. The component shows them only when there is more than one page.
+- An app that cannot use Pagy 43 can use Pagy 9, for example an app with a gem that needs `pagy < 10`. The component then calls the `pagy_info` and `pagy_nav` helpers, so add `include Pagy::Frontend` to `ApplicationHelper`.
 
 ## Table
 `table_component` is a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, such as `minmax(0, 2fr)`, and the default is `auto`. A table with no header raises `ArgumentError`.
