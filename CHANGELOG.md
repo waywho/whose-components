@@ -6,12 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.5.1] - 2026-12-07
 ### Added
 - `Whose::PaginationComponent` accepts a Pagy 9 object. It then calls the `pagy_info` and `pagy_nav` helpers of `Pagy::Frontend`, which the app includes in `ApplicationHelper`.
 - The CSS for the page links also applies to the Pagy 9 markup (`nav.pagy.nav`, and `a.gap` for the gap).
 ### Changed
 - Nothing changes for an app with Pagy 43. The component finds the Pagy version from the pagy object: only Pagy 43 has `series_nav` on it.
 - Tests: 2 new component tests. The gem bundle has Pagy 43 only, so the tests use a stand-in for the Pagy 9 object and for the two helpers. The first check with a real Pagy 9 is in `launchdhq/site`.
+- `table_component(pagy:)` has the default `pagination: :both`. Before, the default was `:top`. `pagination: :top` and `pagination: :bottom` still show one pagination.
+- The "pagination" preview of the table starts with `both`.
+- Tests: one new component test for the default. The component test "shows one pagination with the count above the rows" expected one pagination by default, and it now gives `pagination: :top`.
+- `CLAUDE.md` has a new rule: a component with component tests gets no system test. The system tests are only for a component with behaviour that needs JavaScript in a browser.
+### Removed
+- The system test of the table (`test/system/whose/table_component_test.rb`), because of the new rule. It had 4 tests:
+- No test now checks the subgrid layout in a browser.
 
 ## [0.5.0] - 2026-12-07
 ### Added
@@ -147,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/waywho/whose-components/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/waywho/whose-components/compare/v0.4.5...v0.5.0
 [0.4.5]: https://github.com/waywho/whose-components/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/waywho/whose-components/compare/v0.4.3...v0.4.4
