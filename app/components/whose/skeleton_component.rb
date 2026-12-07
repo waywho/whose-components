@@ -8,7 +8,7 @@ class Whose::SkeletonComponent < ViewComponent::Base
   FIELD_CLASSES = "flex flex-col gap-1"
   FIELD_LABEL_CLASSES = "w-1/3 rounded-box bg-skeleton text-sm"
   FIELD_INPUT_CLASSES = "rounded-box border border-transparent bg-skeleton px-3 py-2 font-sans"
-  CARD_CLASSES = "rounded-box bg-surface font-sans shadow-sm dark:border dark:border-border #{PULSE_CLASSES} #{DELAY_CLASSES}".freeze
+  CARD_CLASSES = "rounded-box border border-box-border bg-surface font-sans shadow-box #{PULSE_CLASSES} #{DELAY_CLASSES}".freeze
   CARD_HEADER_CLASSES = "border-b border-border px-4 py-3"
   CARD_HEADING_CLASSES = "w-24 rounded-box bg-skeleton text-xl font-semibold"
   CARD_BODY_CLASSES = "flex flex-col gap-3 p-4"

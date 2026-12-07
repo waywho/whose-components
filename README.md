@@ -171,7 +171,19 @@ The theme tokens are CSS variables with the prefix `--whose-`, defined in `:root
 - `--whose-field-border`: the edge of an input, a select, a checkbox, a radio button and the secondary button. It is `--whose-border` unless the theme sets it. A theme with a light `--whose-border` sets a darker value here, so that a field edge has 3:1 contrast.
 - `--whose-skeleton`: the colour of the `skeleton_component` bars. It is `--whose-border` unless the theme sets it.
 
-A card, a list, a table and a modal have a shadow and no border in light mode. In dark mode they have a border in `--whose-border`, because a shadow does not show on a dark page. `--whose-border` is also the colour of the lines inside a box.
+- `--whose-box-border`: the edge of a card, a list, a table and a modal. It is `--whose-border` unless the theme sets it.
+- `--whose-box-shadow`: the shadow of a card, a list and a table. It is `none` unless the theme sets it.
+
+The default is a border and no shadow. For a shadow and no border, set the two tokens:
+
+```css
+:root {
+  --whose-box-border: transparent;
+  --whose-box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+```
+
+A shadow does not show on a dark page, so give dark mode a border again inside `@media (prefers-color-scheme: dark)`. `--whose-border` stays the colour of the lines inside a box.
 - `--whose-radius`
 - Fonts: `--whose-font-sans`, `--whose-font-display`
 

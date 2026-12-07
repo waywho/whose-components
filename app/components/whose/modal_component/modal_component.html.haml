@@ -1,6 +1,6 @@
 %div{ attributes }
   %span.contents{ data: { action: "click->whose-dialog#open" } }= trigger
-  %dialog{ class: "m-auto w-full max-w-lg rounded-box bg-surface p-0 font-sans text-fg shadow-xl dark:border dark:border-border backdrop:bg-backdrop",
+  %dialog{ class: "m-auto w-full max-w-lg rounded-box border border-box-border bg-surface p-0 font-sans text-fg shadow-xl backdrop:bg-backdrop",
            aria: { labelledby: title_id },
            data: { whose_dialog_target: "dialog" } }
     .flex.flex-col.gap-4.p-6
