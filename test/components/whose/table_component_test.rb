@@ -26,7 +26,7 @@ class Whose::TableComponentTest < ViewComponent::TestCase
   end
 
   def test_shows_one_pagination_with_the_count_above_the_rows
-    render_inline(Whose::TableComponent.new(id: "actions", pagy: build_pagy(count: 25), item_name: "action")) do |table|
+    render_inline(Whose::TableComponent.new(id: "actions", pagy: build_pagy(count: 25), item_name: "action", pagination: :top)) do |table|
       table.with_header("Status")
     end
 
@@ -49,6 +49,13 @@ class Whose::TableComponentTest < ViewComponent::TestCase
     assert_selector "#actions_pagination nav.pagy"
     assert_selector "#actions_pagination_bottom nav.pagy"
     assert_selector ".pagy.info", count: 2
+  end
+
+  def test_shows_the_pagination_above_and_below_the_rows_when_no_place_is_given
+    render_inline(Whose::TableComponent.new(id: "actions", pagy: build_pagy(count: 25))) { it.with_header("Status") }
+
+    assert_selector "#actions_pagination nav.pagy"
+    assert_selector "#actions_pagination_bottom nav.pagy"
   end
 
   def test_an_unknown_pagination_place_raises

@@ -15,7 +15,7 @@ class Whose::TableComponent < ViewComponent::Base
   PAGINATIONS = { top: %i[top], bottom: %i[bottom], both: %i[top bottom] }.freeze
   PAGINATION_ID_SUFFIXES = { top: "_pagination", bottom: "_pagination_bottom" }.freeze
 
-  def initialize(id: nil, pagy: nil, item_name: nil, pagination: :top, empty: nil, **html_attributes)
+  def initialize(id: nil, pagy: nil, item_name: nil, pagination: :both, empty: nil, **html_attributes)
     @paginations = PAGINATIONS.fetch(pagination.to_sym) do
       raise ArgumentError, "Unknown pagination: #{pagination.inspect}. Use :top, :bottom or :both."
     end
