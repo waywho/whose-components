@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `Whose::PaginationComponent` accepts a Pagy 9 object. It then calls the `pagy_info` and `pagy_nav` helpers of `Pagy::Frontend`, which the app includes in `ApplicationHelper`.
+- The CSS for the page links also applies to the Pagy 9 markup (`nav.pagy.nav`, and `a.gap` for the gap).
+### Changed
+- Nothing changes for an app with Pagy 43. The component finds the Pagy version from the pagy object: only Pagy 43 has `series_nav` on it.
+- Tests: 2 new component tests. The gem bundle has Pagy 43 only, so the tests use a stand-in for the Pagy 9 object and for the two helpers. The first check with a real Pagy 9 is in `launchdhq/site`.
 
 ## [0.5.0] - 2026-12-07
 ### Added
