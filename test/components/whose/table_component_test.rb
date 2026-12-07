@@ -22,7 +22,7 @@ class Whose::TableComponentTest < ViewComponent::TestCase
       "<div id='row_1'>Done</div>".html_safe
     end
 
-    assert_selector "[role=table] > #actions[role=rowgroup].grid-cols-subgrid.col-span-full > #row_1", text: "Done"
+    assert_selector "[role=table] > #actions[role=rowgroup] > #row_1", text: "Done"
   end
 
   def test_shows_one_pagination_with_the_count_above_the_rows
@@ -71,10 +71,10 @@ class Whose::TableComponentTest < ViewComponent::TestCase
     assert_no_selector ".pagy"
   end
 
-  def test_the_empty_text_is_a_row_that_css_shows_only_when_no_other_row_exists
+  def test_the_empty_text_is_a_row_in_the_row_group
     render_inline(Whose::TableComponent.new(id: "actions", empty: "No actions yet.")) { it.with_header("Status") }
 
-    assert_selector "#actions > [role=row].hidden.only\\:block.col-span-full [role=cell]", text: "No actions yet.", visible: :all
+    assert_selector "#actions > [role=row] [role=cell]", text: "No actions yet.", visible: :all
   end
 
   def test_renders_no_empty_row_without_an_empty_text

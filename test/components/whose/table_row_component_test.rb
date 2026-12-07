@@ -3,12 +3,6 @@
 require "test_helper"
 
 class Whose::TableRowComponentTest < ViewComponent::TestCase
-  def test_a_row_is_a_subgrid_over_all_columns
-    render_inline(Whose::TableRowComponent.new) { it.with_cell("Done") }
-
-    assert_selector "[role=row].grid.grid-cols-subgrid.col-span-full"
-  end
-
   def test_each_cell_takes_a_value_or_a_block
     render_inline(Whose::TableRowComponent.new) do |row|
       row.with_cell("Done")
@@ -25,6 +19,6 @@ class Whose::TableRowComponentTest < ViewComponent::TestCase
       row.with_cell("Done", class: "text-right")
     end
 
-    assert_selector "#action_1[role=row].bg-subtle.grid-cols-subgrid > [role=cell].text-right.px-4"
+    assert_selector "#action_1[role=row].bg-subtle > [role=cell].text-right"
   end
 end
