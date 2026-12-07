@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-07
+### Added
+- Base rules for the heading sizes: `h1` is `text-2xl`, `h2` is `text-xl`, `h3` is `text-lg`, each with `font-semibold`.
+- A "Type and spacing" section in `README.md`.
+### Changed
+- Body text is `text-base` (16px), not `text-sm`, in the modal, the offcanvas, the list row title, the flash and the nav item.
+- A form field in a modal took the 14px of its wrapper. It is now 16px, the same as on a page.
+- The table cells are `text-base`, and the column headers are `text-sm`.
+- The pagination links are `1rem`.
+- The page header and the dialog header take their size from the base layer. The dialog title goes from 18px to 20px.
+- The title bar of the card skeleton has the size of an `h2`. A card keeps its height when the content replaces the skeleton.
+- The 6 auth views have no size class on their `h1`. The title goes from 18px to 24px.
+
 ## [0.4.5] - 2026-12-07
 ### Added
 - `Whose::TableComponent` (`table_component`): a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, and the default is `auto`. A table with no header raises `ArgumentError`.
@@ -128,7 +141,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.4.5...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/waywho/whose-components/compare/v0.4.5...v0.5.0
 [0.4.5]: https://github.com/waywho/whose-components/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/waywho/whose-components/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/waywho/whose-components/compare/v0.4.2...v0.4.3
