@@ -1,7 +1,5 @@
 %div{ attributes }
-  - if @pagy
-    %div{ id: pagination_id }
-      = render Whose::PaginationComponent.new(pagy: @pagy, item_name: @item_name)
+  = pagination(:top)
   %div{ class: FRAME_CLASSES }
     .grid.text-sm.text-fg{ role: "table", style: grid_template_columns }
       %div{ class: "#{SUBGRID_CLASSES} border-b border-border bg-subtle", role: "rowgroup" }
@@ -13,3 +11,4 @@
         - if @empty
           %div{ class: EMPTY_CLASSES, role: "row" }
             %div{ role: "cell" }= @empty
+  = pagination(:bottom)

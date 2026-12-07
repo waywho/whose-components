@@ -12,7 +12,13 @@ class Whose::TableComponent < ViewComponent::Base
     tag.div(title, **html_attributes, role: "columnheader", class: Whose.merge_classes(HEADER_CLASSES, html_attributes[:class]))
   end
 
-  def initialize(id: nil, pagy: nil, item_name: nil, empty: nil, **html_attributes)
+  PAGINATIONS = { top: %i[top], bottom: %i[bottom], both: %i[top bottom] }.freeze
+  PAGINATION_ID_SUFFIXES = { top: "_pagination", bottom: "_pagination_bottom" }.freeze
+
+  def initialize(id: nil, pagy: nil, item_name: nil, pagination: :top, empty: nil, **html_attributes)
+    @paginations = PAGINATIONS.fetch(pagination.to_sym) do
+      raise ArgumentError, "Unknown pagination: #{pagination.inspect}. Use :top, :bottom or :both."
+    end
     @id = id
     @pagy = pagy
     @item_name = item_name
@@ -33,7 +39,10 @@ class Whose::TableComponent < ViewComponent::Base
     "grid-template-columns: #{@tracks.join(' ')}"
   end
 
-  def pagination_id
-    "#{@id}_pagination" if @id
+  def pagination(place)
+    return unless @pagy && @paginations.include?(place)
+
+    tag.div(render(Whose::PaginationComponent.new(pagy: @pagy, item_name: @item_name)),
+            id: ("#{@id}#{PAGINATION_ID_SUFFIXES.fetch(place)}" if @id))
   end
 end
