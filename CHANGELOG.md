@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Removed
+- The test `test_a_row_is_a_subgrid_over_all_columns` of `Whose::TableRowComponent`. It asserted only the classes `grid`, `grid-cols-subgrid` and `col-span-full`.
+- The classes `grid-cols-subgrid` and `col-span-full` from the row group selector in the `Whose::TableComponent` test.
+- The classes `hidden`, `only:block` and `col-span-full` from the empty row selector. The test is now `test_the_empty_text_is_a_row_in_the_row_group`.
+- The classes `grid-cols-subgrid` and `px-4` from the HTML attributes test of the row. The classes that the caller passes (`bg-subtle`, `text-right`) stay.
 
 ## [0.5.2] - 2026-12-07
 ### Added
