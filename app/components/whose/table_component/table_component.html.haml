@@ -1,7 +1,7 @@
 %div{ attributes }
   = pagination(:top)
   %div{ class: FRAME_CLASSES }
-    .grid.text-sm.text-fg{ role: "table", style: grid_template_columns }
+    .grid.text-base.text-fg{ role: "table", style: grid_template_columns }
       %div{ class: "#{SUBGRID_CLASSES} border-b border-border bg-subtle", role: "rowgroup" }
         %div{ class: SUBGRID_CLASSES, role: "row" }
           - headers.each do |header|

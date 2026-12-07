@@ -185,6 +185,28 @@ To change a token, set it in `app/assets/tailwind/application.css`, after the im
 
 Dark mode sets its own `--whose-accent`. To change the accent in dark mode too, set it again inside `@media (prefers-color-scheme: dark)`.
 
+## Type and spacing
+The base layer sets the heading sizes, so an app view puts no size class on a heading. The components use these sizes:
+
+| Class | Size | Use |
+|---|---|---|
+| `text-xs` | 12px | badge, tooltip, caption |
+| `text-sm` | 14px | form label, hint, error, metadata, table column header, code, small button |
+| `text-base` | 16px | body, table cell, button, input, list row title, modal, flash, nav item |
+| `text-lg` | 18px | `h3` |
+| `text-xl` | 20px | `h2`: card title, dialog title |
+| `text-2xl` | 24px | `h1`: page title |
+
+Use these spacing steps for `gap`, padding and margin in an app view:
+
+| Step | Size | Use |
+|---|---|---|
+| `1` | 4px | icon and its text, title and its subtitle, label and its field |
+| `2` | 8px | buttons in a row, items in a tight list |
+| `4` | 16px | paragraphs and fields in a card, card padding, cards in a list |
+| `6` | 24px | cards on a page |
+| `8` | 32px | blocks in a section |
+
 ## Pagination
 `pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.
 

@@ -1,7 +1,7 @@
 .mx-auto.w-full.max-w-sm
   = render Whose::CardComponent.new do |card|
     - card.with_header do
-      %h1.text-lg= t(".title")
+      %h1= t(".title")
     - card.with_footer do
       = render(Whose::LinkComponent.new(href: new_session_path, class: "text-sm")) { t(".sign_in") }
     = whose_form_with url: confirmations_path do |form|

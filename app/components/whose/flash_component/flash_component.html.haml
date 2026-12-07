@@ -1,6 +1,6 @@
 %div{ attributes }
   - @messages.each do |type, message|
-    %div{ class: "flex items-start gap-3 rounded-box border p-4 font-sans text-sm shadow-lg #{style_for(type)}",
+    %div{ class: "flex items-start gap-3 rounded-box border p-4 font-sans text-base shadow-lg #{style_for(type)}",
           role: type == "alert" ? "alert" : "status",
           data: { controller: "whose-notification",
                   whose_notification_delay_value: delay_for(type),

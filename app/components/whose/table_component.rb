@@ -4,7 +4,7 @@ class Whose::TableComponent < ViewComponent::Base
   BASE_CLASSES = "flex flex-col gap-3 font-sans"
   FRAME_CLASSES = "overflow-x-auto rounded-box border border-border bg-surface"
   SUBGRID_CLASSES = "col-span-full grid grid-cols-subgrid"
-  HEADER_CLASSES = "px-4 py-3 text-left font-medium text-muted"
+  HEADER_CLASSES = "px-4 py-3 text-left text-sm font-medium text-muted"
   EMPTY_CLASSES = "hidden only:block col-span-full px-4 py-6 text-center text-muted"
 
   renders_many :headers, ->(title = nil, width: "auto", **html_attributes) do
