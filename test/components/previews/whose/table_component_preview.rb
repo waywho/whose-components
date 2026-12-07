@@ -6,30 +6,14 @@ class Whose::TableComponentPreview < ViewComponent::Preview
   def default
   end
 
-  def pagination_one_page
-    render_pagination(count: 3)
-  end
-
-  def pagination_above
-    render_pagination(count: 45)
-  end
-
-  def pagination_below
-    render_pagination(count: 45, pagination: :bottom)
-  end
-
-  def pagination_above_and_below
-    render_pagination(count: 45, pagination: :both)
+  # @param pagination select { choices: [top, bottom, both] }
+  # @param count [Integer] number
+  def pagination(pagination: :top, count: 45)
+    pagy = pagy(:offset, Array.new(count.to_i), page: 1, limit: 3,
+                request: { base_url: "http://localhost", path: "/", params: {} }).first
+    render_with_template(locals: { pagy:, pagination: })
   end
 
   def empty
-  end
-
-  private
-
-  def render_pagination(count:, pagination: :top)
-    pagy = pagy(:offset, Array.new(count), page: 1, limit: 3,
-                request: { base_url: "http://localhost", path: "/", params: {} }).first
-    render_with_template(template: "whose/table_component_preview/pagination", locals: { pagy:, pagination: })
   end
 end
