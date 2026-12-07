@@ -103,6 +103,18 @@
     @apply text-balance;
   }
 
+  h1 {
+    @apply text-2xl font-semibold;
+  }
+
+  h2 {
+    @apply text-xl font-semibold;
+  }
+
+  h3 {
+    @apply text-lg font-semibold;
+  }
+
   .field_with_errors {
     @apply contents;
   }
@@ -126,7 +138,7 @@
     display: inline-flex;
     gap: 0.25rem;
     font-family: var(--whose-font-sans);
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   .pagy.series-nav a {

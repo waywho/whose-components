@@ -10,7 +10,7 @@ class Whose::SkeletonComponent < ViewComponent::Base
   FIELD_INPUT_CLASSES = "rounded-box border border-transparent bg-skeleton px-3 py-2 font-sans"
   CARD_CLASSES = "rounded-box border border-border bg-surface font-sans #{PULSE_CLASSES} #{DELAY_CLASSES}".freeze
   CARD_HEADER_CLASSES = "border-b border-border px-4 py-3"
-  CARD_HEADING_CLASSES = "w-24 rounded-box bg-skeleton font-medium"
+  CARD_HEADING_CLASSES = "w-24 rounded-box bg-skeleton text-xl font-semibold"
   CARD_BODY_CLASSES = "flex flex-col gap-3 p-4"
 
   def initialize(lines: nil, fields: nil, card: false, **html_attributes)

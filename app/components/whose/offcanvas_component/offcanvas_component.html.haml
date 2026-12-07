@@ -5,4 +5,4 @@
            data: { side: @side, whose_dialog_target: "dialog" } }
     .flex.h-full.flex-col.gap-4.overflow-y-auto.p-6
       = render Whose::DialogHeaderComponent.new(title: @title, title_id:)
-      .text-sm= content
+      %div= content
