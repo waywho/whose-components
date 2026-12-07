@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-07
+### Added
+- `--whose-box-border`: the edge of a card, a list, a table, the card skeleton and a modal. It is `--whose-border` unless the theme sets it.
+- `--whose-box-shadow`: the shadow of a card, a list, a table and the card skeleton. It is `none` unless the theme sets it.
+- `--whose-field-border`: the edge of an input, a select, a checkbox, a radio button and the secondary button. It is `--whose-border` unless the theme sets it.
+- The Tailwind names `border-box-border`, `shadow-box` and `border-field-border`.
+- A README part that shows how to set a shadow and no border.
+### Changed
+- `--whose-border` is now only for the lines inside a box and the nav line.
+
 ## [0.5.1] - 2026-12-07
 ### Added
 - `Whose::PaginationComponent` accepts a Pagy 9 object. It then calls the `pagy_info` and `pagy_nav` helpers of `Pagy::Frontend`, which the app includes in `ApplicationHelper`.
@@ -156,7 +166,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/waywho/whose-components/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/waywho/whose-components/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/waywho/whose-components/compare/v0.4.5...v0.5.0
 [0.4.5]: https://github.com/waywho/whose-components/compare/v0.4.4...v0.4.5
