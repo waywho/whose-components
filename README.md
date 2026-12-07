@@ -168,7 +168,10 @@ The theme tokens are CSS variables with the prefix `--whose-`, defined in `:root
 
 - Colours: `--whose-canvas`, `--whose-surface`, `--whose-subtle`, `--whose-fg`, `--whose-muted`, `--whose-border`, `--whose-accent`, `--whose-on-accent`, `--whose-accent-soft`, `--whose-accent-text`
 - Status colours: `--whose-positive`, `--whose-negative` and `--whose-warning`, each with a `-soft` variant
+- `--whose-field-border`: the edge of an input, a select, a checkbox, a radio button and the secondary button. It is `--whose-border` unless the theme sets it. A theme with a light `--whose-border` sets a darker value here, so that a field edge has 3:1 contrast.
 - `--whose-skeleton`: the colour of the `skeleton_component` bars. It is `--whose-border` unless the theme sets it.
+
+A card, a list, a table and a modal have a shadow and no border in light mode. In dark mode they have a border in `--whose-border`, because a shadow does not show on a dark page. `--whose-border` is also the colour of the lines inside a box.
 - `--whose-radius`
 - Fonts: `--whose-font-sans`, `--whose-font-display`
 

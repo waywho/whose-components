@@ -6,7 +6,7 @@ class Whose::ButtonComponent < ViewComponent::Base
                  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50"
   VARIANT_CLASSES = {
     primary: "bg-accent text-on-accent border border-transparent hover:opacity-90",
-    secondary: "bg-subtle text-fg border border-border hover:bg-border",
+    secondary: "bg-subtle text-fg border border-field-border hover:bg-border",
     danger: "bg-negative text-surface border border-transparent hover:opacity-90",
     invisible: "bg-transparent text-fg border border-transparent hover:bg-accent-soft hover:text-accent-text"
   }.freeze
