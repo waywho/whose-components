@@ -4,7 +4,7 @@ class Whose::CardComponent < ViewComponent::Base
   renders_one :header
   renders_one :footer
 
-  BASE_CLASSES = "rounded-box border border-border bg-surface font-sans text-fg"
+  BASE_CLASSES = "rounded-box bg-surface font-sans text-fg shadow-sm dark:border dark:border-border"
 
   def initialize(padded: true, **html_attributes)
     @padded = padded
