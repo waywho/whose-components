@@ -18,4 +18,5 @@ module Whose::ComponentHelper
   def skeleton_component(*, **, &) = render(Whose::SkeletonComponent.new(*, **), &)
   def table_component(*, **, &) = render(Whose::TableComponent.new(*, **), &)
   def table_row_component(*, **, &) = render(Whose::TableRowComponent.new(*, **), &)
+  def message_component(*, **, &) = render(Whose::MessageComponent.new(*, **), &)
 end
