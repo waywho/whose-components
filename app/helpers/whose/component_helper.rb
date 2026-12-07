@@ -16,4 +16,6 @@ module Whose::ComponentHelper
   def nav_item_component(*, **, &) = render(Whose::Nav::ItemComponent.new(*, **), &)
   def pagination_component(*, **, &) = render(Whose::PaginationComponent.new(*, **), &)
   def skeleton_component(*, **, &) = render(Whose::SkeletonComponent.new(*, **), &)
+  def table_component(*, **, &) = render(Whose::TableComponent.new(*, **), &)
+  def table_row_component(*, **, &) = render(Whose::TableRowComponent.new(*, **), &)
 end
