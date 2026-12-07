@@ -35,6 +35,28 @@ class Whose::TableComponentTest < ViewComponent::TestCase
     assert_selector "nav.pagy", count: 1
   end
 
+  def test_shows_the_pagination_below_the_rows
+    render_inline(Whose::TableComponent.new(id: "actions", pagy: build_pagy(count: 25), pagination: :bottom)) { it.with_header("Status") }
+
+    assert_no_selector "#actions_pagination"
+    assert_selector "* + #actions_pagination_bottom nav.pagy", count: 1
+    assert_selector ".pagy.info", count: 1
+  end
+
+  def test_shows_the_pagination_above_and_below_the_rows
+    render_inline(Whose::TableComponent.new(id: "actions", pagy: build_pagy(count: 25), pagination: :both)) { it.with_header("Status") }
+
+    assert_selector "#actions_pagination nav.pagy"
+    assert_selector "#actions_pagination_bottom nav.pagy"
+    assert_selector ".pagy.info", count: 2
+  end
+
+  def test_an_unknown_pagination_place_raises
+    error = assert_raises(ArgumentError) { Whose::TableComponent.new(pagination: :left) }
+
+    assert_equal "Unknown pagination: :left. Use :top, :bottom or :both.", error.message
+  end
+
   def test_shows_no_pagination_without_pagy
     render_inline(Whose::TableComponent.new(id: "actions")) { it.with_header("Status") }
 

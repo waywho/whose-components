@@ -213,6 +213,7 @@ Dark mode sets its own `--whose-accent`. To change the accent in dark mode too, 
 - The rows are the content of the table. Render each row with `table_row_component`, in the page or alone in a Turbo Stream. A row is a subgrid, so its cells line up with the headers.
 - The rows are in an element with the `id` of the table, so `turbo_stream.prepend "actions", action` adds a row.
 - With `pagy:`, the table shows one `pagination_component` above the rows, in an element with the id `actions_pagination`. A Turbo Stream can replace it there.
+- `pagination: :bottom` shows it below the rows, and `pagination: :both` shows it above and below. The one below the rows has the id `actions_pagination_bottom`. An unknown value raises `ArgumentError`.
 - `empty:` is the text for a table with no row. CSS shows it, also after a Turbo Stream removes the last row.
 
 ## Development
