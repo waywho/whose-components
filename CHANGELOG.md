@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.5.3] - 2026-12-07
+### Added
+- `Whose::MessageComponent` and the helper `message_component`. It renders a row with an icon and the content of the block.
+- `variant:` is `:neutral` (default), `:positive`, `:negative` or `:warning`. An unknown variant raises `ArgumentError`.
+- A `:negative` message has `role="alert"`. The other variants have `role="status"`.
+- With no content, the component renders nothing.
+- Two Lookbook previews and a "Messages" section in `README.md`.
+### Changed
+- The generator test and the command example in `CLAUDE.md` use `Avatar` as the example name. `Message` is now a class that exists, and the generator refuses such a name.
 ### Removed
 - The test `test_a_row_is_a_subgrid_over_all_columns` of `Whose::TableRowComponent`. It asserted only the classes `grid`, `grid-cols-subgrid` and `col-span-full`.
 - The classes `grid-cols-subgrid` and `col-span-full` from the row group selector in the `Whose::TableComponent` test.
@@ -171,7 +181,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/waywho/whose-components/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/waywho/whose-components/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/waywho/whose-components/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/waywho/whose-components/compare/v0.4.5...v0.5.0
