@@ -79,7 +79,7 @@ class Whose::SkeletonComponentTest < ViewComponent::TestCase
   def test_card_skeleton_draws_a_card_with_a_heading_bar_above_its_lines_and_fields
     render_inline(Whose::SkeletonComponent.new(card: true, lines: 1, fields: 1))
 
-    assert_selector "[role=status].rounded-box.bg-surface", count: 1
+    assert_selector "[role=status].rounded-box.border.bg-surface", count: 1
     assert_selector "[role=status] > div.border-b > div.bg-skeleton", count: 1
     assert_selector "[role=status] > div.p-4 > div", count: 2
   end
