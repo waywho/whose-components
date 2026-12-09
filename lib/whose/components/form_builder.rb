@@ -99,7 +99,7 @@ module Whose
       private
 
       def label_spacer
-        tag.span("&nbsp;".html_safe, class: "hidden text-sm font-medium sm:block", aria: { hidden: true })
+        tag.span("&nbsp;".html_safe, class: "hidden text-sm font-semibold sm:block", aria: { hidden: true })
       end
 
       def field_classes

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Whose::BadgeComponent < ViewComponent::Base
-  BASE_CLASSES = "inline-flex items-center rounded-box px-2 py-0.5 font-sans text-xs font-medium"
+  BASE_CLASSES = "inline-flex items-center rounded-box px-2 py-0.5 font-sans text-xs"
   VARIANT_CLASSES = {
     neutral: "bg-canvas text-muted border border-border",
     accent: "bg-accent-soft text-accent-text",

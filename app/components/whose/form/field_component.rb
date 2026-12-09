@@ -30,9 +30,9 @@ class Whose::Form::FieldComponent < ViewComponent::Base
     inline: "flex flex-col gap-1 sm:flex-1"
   }.freeze
   LABEL_CLASSES = {
-    vertical: "text-sm font-medium text-fg",
-    horizontal: "text-sm font-medium text-fg sm:pt-2",
-    inline: "text-sm font-medium text-fg"
+    vertical: "text-sm font-semibold text-fg",
+    horizontal: "text-sm font-semibold text-fg sm:pt-2",
+    inline: "text-sm font-semibold text-fg"
   }.freeze
 
   def initialize(form:, method:, label:, hint:, layout:, inline: false, group: false, placeholder_label: false)
