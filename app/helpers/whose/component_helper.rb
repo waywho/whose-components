@@ -19,4 +19,5 @@ module Whose::ComponentHelper
   def table_component(*, **, &) = render(Whose::TableComponent.new(*, **), &)
   def table_row_component(*, **, &) = render(Whose::TableRowComponent.new(*, **), &)
   def message_component(*, **, &) = render(Whose::MessageComponent.new(*, **), &)
+  def icon_component(*, **, &) = render(Whose::IconComponent.new(*, **), &)
 end
