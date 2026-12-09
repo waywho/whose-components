@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Whose::ButtonComponent < ViewComponent::Base
-  BASE_CLASSES = "inline-flex items-center justify-center gap-2 rounded-box font-sans font-medium " \
+  BASE_CLASSES = "inline-flex items-center justify-center gap-2 rounded-box font-sans font-semibold " \
                  "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " \
                  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50"
   VARIANT_CLASSES = {
@@ -12,7 +12,7 @@ class Whose::ButtonComponent < ViewComponent::Base
   }.freeze
   SIZE_CLASSES = {
     sm: "px-3 py-1.5 text-sm",
-    md: "px-4 py-2 text-base"
+    md: "px-4 py-2 text-sm"
   }.freeze
 
   def initialize(variant: :primary, size: :md, href: nil, type: "button", disabled: false, full: false, submits_with: nil, **html_attributes)

@@ -206,8 +206,8 @@ The base layer sets the heading sizes, so an app view puts no size class on a he
 | Class | Size | Use |
 |---|---|---|
 | `text-xs` | 12px | badge, tooltip, caption |
-| `text-sm` | 14px | form label, hint, error, metadata, table column header, code, small button |
-| `text-base` | 16px | body, table cell, button, input, list row title, modal, flash, nav item |
+| `text-sm` | 14px | form label, hint, error, metadata, table column header, code, button |
+| `text-base` | 16px | body, table cell, input, list row title, modal, flash, nav item |
 | `text-lg` | 18px | `h3` |
 | `text-xl` | 20px | `h2`: card title, dialog title |
 | `text-2xl` | 24px | `h1`: page title |
@@ -221,6 +221,19 @@ Use these spacing steps for `gap`, padding and margin in an app view:
 | `4` | 16px | paragraphs and fields in a card, card padding, cards in a list |
 | `6` | 24px | cards on a page |
 | `8` | 32px | blocks in a section |
+
+## Fonts
+The theme has two font roles. Each role is a token and a Tailwind class:
+
+| Token | Class | Use | Weights to load |
+|---|---|---|---|
+| `--whose-font-sans` | `font-sans` | The page default (Tailwind's `--font-sans`), body text and all components | 400 and 600 |
+| `--whose-font-display` | `font-display` | `h1` to `h6` | 600 |
+
+- The body font uses only two weights: 400 (normal) and 600 (`font-semibold`). Buttons, form labels, table column headers, card headers, list row titles and nav items are 600. Badges are 400. No component uses 500 or 700.
+- The base layer makes `h1` to `h3` `font-semibold` (600).
+- When an app sets `--whose-font-sans` or `--whose-font-display` to a web font, it loads the weights above. If a weight is not loaded, the browser uses a nearby weight or makes a fake bold.
+- The gem ships one font file: League Spartan Bold (`leaguespartan-bold.woff2`). Its `@font-face` declares `font-weight: bold` (700). `h1` to `h3` ask for 600, so the browser uses this 700 face.
 
 ## Messages
 `message_component` shows a message box in the page, with an icon and your text. The message stays until the page changes.

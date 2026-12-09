@@ -64,7 +64,7 @@ class Whose::ButtonComponentTest < ViewComponent::TestCase
   def test_button_accepts_string_variant_and_size
     render_inline(Whose::ButtonComponent.new(variant: "secondary", size: "sm")) { "Back" }
 
-    assert_selector "button.bg-subtle.text-sm", text: "Back"
+    assert_selector "button.bg-subtle.px-3", text: "Back"
   end
 
   def test_invisible_button_has_no_background
