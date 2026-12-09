@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- A "Fonts" section in `README.md`. It lists the two font tokens and the weights an app loads for each: `--whose-font-sans` 400 and 600, `--whose-font-display` 600.
+### Changed
+- Buttons, form labels, table column headers, card headers, list row titles and nav items change from `font-medium` (500) to `font-semibold` (600).
+- The badge is 400. It has no weight class.
+- The default button size `md` is `text-sm`, not `text-base`. The sizes `sm` and `md` now differ only in padding.
+- `label_spacer` in `lib/whose/components/form_builder.rb` follows the label weight, so inline rows still line up.
+- `test_button_accepts_string_variant_and_size` checks `px-3` in place of `text-sm`, because `md` is now also `text-sm`. `px-3` is the class that only `sm` has.
+### Fixed
+- An app that loads only 400 and 600 of its body font, like the Launchd brand, no longer shows 500 text at 400.
 
 ## [0.5.3] - 2026-12-07
 ### Added
