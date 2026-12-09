@@ -35,6 +35,14 @@ class Whose::MessageComponentTest < ViewComponent::TestCase
     assert_selector "div[role='status'] svg[aria-hidden='true']"
   end
 
+  def test_message_shows_the_phosphor_icon_of_each_variant
+    { neutral: "info", positive: "check-circle", negative: "warning-octagon", warning: "warning" }.each do |variant, icon|
+      render_inline(Whose::MessageComponent.new(variant:)) { "Saved." }
+
+      assert_selector "svg[data-icon='#{icon}']"
+    end
+  end
+
   def test_message_passes_html_attributes_through
     render_inline(Whose::MessageComponent.new(id: "x", data: { turbo_frame: "y" })) { "Saved." }
 

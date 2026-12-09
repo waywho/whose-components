@@ -15,10 +15,10 @@ class Whose::MessageComponent < ViewComponent::Base
     warning: "text-warning"
   }.freeze
   ICONS = {
-    neutral: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/>',
-    positive: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
-    negative: '<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
-    warning: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4"/><path d="M12 17h.01"/>'
+    neutral: "info",
+    positive: "check-circle",
+    negative: "warning-octagon",
+    warning: "warning"
   }.freeze
 
   def initialize(variant: :neutral, **html_attributes)
@@ -39,11 +39,7 @@ class Whose::MessageComponent < ViewComponent::Base
     )
   end
 
-  def icon_classes
-    "size-5 shrink-0 mt-0.5 #{ICON_CLASSES[@variant]}"
-  end
-
   def icon
-    ICONS[@variant].html_safe
+    Whose::IconComponent.new(ICONS[@variant], class: "mt-0.5 #{ICON_CLASSES[@variant]}")
   end
 end
