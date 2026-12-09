@@ -6,12 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.6.1] - 2026-12-09
 ### Added
 - `--whose-secondary`: the fill of the secondary button. It is `--whose-subtle` unless the theme sets it.
 - `--whose-secondary-border`: the edge of the secondary button. It is `--whose-field-border` unless the theme sets it.
 - The Tailwind names `bg-secondary` and `border-secondary-border`.
+- `icon_component(name, size: :md, label: nil, **html_attributes)` renders a Phosphor icon as an inline SVG in the text color. The sizes are `:sm`, `:md` and `:lg`. An unknown name or size raises `ArgumentError`.
+- 186 Phosphor icons in `vendor/icons/`: the regular and fill icons that `simply_layout` uses, plus `arrow-counter-clockwise` (undo) and `arrow-clockwise` (redo). They come from `phosphor-icons/core`, and `vendor/icons/LICENSES` holds their MIT license.
+- An icon without `label:` has `aria-hidden="true"`. An icon with `label:` has `role="img"` and an `aria-label`.
+- Lookbook previews for the sizes, undo and redo buttons, and all icons.
 ### Changed
 - The secondary button uses `hover:opacity-90` on hover, as the primary and danger buttons do. Before, the hover fill was `--whose-border`.
+- `message_component` shows Phosphor icons from `icon_component` in place of its own SVG paths: `info`, `check-circle`, `warning-octagon` and `warning`.
 ### Removed
 - The test `test_secondary_button_has_a_subtle_background`. It asserted only the class `bg-subtle`.
 - The class `bg-subtle` from the selector in `test_button_accepts_string_variant_and_size`.
@@ -202,7 +209,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/waywho/whose-components/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/waywho/whose-components/compare/v0.5.3...v0.6.0
 [0.5.3]: https://github.com/waywho/whose-components/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/waywho/whose-components/compare/v0.5.1...v0.5.2
