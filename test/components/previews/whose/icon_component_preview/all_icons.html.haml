@@ -1,0 +1,6 @@
+-# locals: (names:)
+.grid.grid-cols-2.gap-3.sm:grid-cols-4
+  - names.each do |name|
+    .flex.items-center.gap-2.text-sm
+      = icon_component(name)
+      %span.text-muted= name

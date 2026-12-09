@@ -86,7 +86,7 @@ Each component has a view helper. The helper name is the component class name in
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
-- `table_component`, `table_row_component`, `message_component`
+- `table_component`, `table_row_component`, `message_component`, `icon_component`
 
 ```erb
 <%= card_component do |card| %>
@@ -249,6 +249,20 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 - The block is the content. With no content, the component renders nothing.
 - A `:negative` message has `role="alert"`. The other variants have `role="status"`.
 - Use `flash_component` for a toast after an action. Use `message_component` for a message that stays in the page.
+
+## Icons
+`icon_component` renders a [Phosphor](https://phosphoricons.com) icon as an inline SVG. The icon uses the text color.
+
+```haml
+= button_component(variant: :secondary, aria: { label: "Undo" }) do
+  = icon_component("arrow-counter-clockwise")
+```
+
+- The first argument is the icon name, such as `"check"` or `"arrow-clockwise"`. The gem has 186 icons in `vendor/icons/`. The Lookbook preview "All icons" shows them. An unknown name raises `ArgumentError`.
+- `size:` is `:sm` (16px), `:md` (20px, default) or `:lg` (24px). An unknown size raises `ArgumentError`.
+- With no `label:`, the icon has `aria-hidden="true"`. In the example above, the button has the label, so the icon has none.
+- Give `label:` when no text and no parent element tells what the icon means. The icon then has `role="img"` and an `aria-label`.
+- The component reads each SVG file one time and keeps it in memory. It does not use the asset pipeline.
 
 ## Pagination
 `pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.
