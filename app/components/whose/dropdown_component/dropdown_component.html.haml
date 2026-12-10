@@ -1,0 +1,8 @@
+%div{ attributes }
+  %button.flex.cursor-pointer.items-center.gap-2.rounded-box.border.border-border.px-3.py-1.text-sm.font-semibold.text-fg.hover:bg-accent-soft.focus-visible:outline-2.focus-visible:outline-offset-2.focus-visible:outline-accent{ type: "button", popovertarget: id, style: "anchor-name: --#{id}" }
+    = label
+    = render Whose::IconComponent.new("caret-down", size: :sm)
+  .inset-auto.m-0.mt-1.w-48.rounded-box.border.border-border.bg-surface.p-2.text-fg.shadow-lg{ id:, popover: "auto", style: "position-anchor: --#{id}; top: anchor(bottom); left: anchor(left)" }
+    %ul.flex.flex-col.gap-1
+      - items.each do |item|
+        %li= item
