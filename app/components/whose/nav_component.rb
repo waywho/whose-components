@@ -17,6 +17,10 @@ class Whose::NavComponent < ViewComponent::Base
     bottom: {
       root: "#{BAR_STYLE} #{BOTTOM_HEIGHT} fixed inset-x-0 bottom-0 z-10 border-t px-2 pb-[env(safe-area-inset-bottom)]",
       list: "flex flex-1 justify-center gap-4 [&_a]:flex-col [&_a]:gap-0.5 [&_a]:text-xs"
+    },
+    side: {
+      root: "hidden w-60 shrink-0 flex-col gap-2 border-r border-border bg-surface px-4 py-6 font-sans text-fg md:flex",
+      list: "flex flex-col gap-1"
     }
   }.freeze
 
@@ -24,17 +28,24 @@ class Whose::NavComponent < ViewComponent::Base
   renders_one :actions
   renders_many :items, Whose::Nav::ItemComponent
 
-  def initialize(orientation: :horizontal, **html_attributes)
+  attr_reader :label
+
+  def initialize(orientation: :horizontal, label: nil, **html_attributes)
     @html_attributes = html_attributes
+    @label = label
     @orientation = orientation.to_sym
-    raise ArgumentError, "Unknown orientation: #{orientation}. Use :horizontal, :vertical or :bottom." unless ORIENTATION_STYLES.key?(@orientation)
+    raise ArgumentError, "Unknown orientation: #{orientation}. Use :horizontal, :vertical, :bottom or :side." unless ORIENTATION_STYLES.key?(@orientation)
   end
 
   def attributes
     @html_attributes.merge(
       class: Whose.merge_classes(style[:root], @html_attributes[:class]),
-      aria: { label: t(".main") }.merge(@html_attributes[:aria] || {})
+      aria: { label: label || t(".main") }.merge(@html_attributes[:aria] || {})
     )
+  end
+
+  def side?
+    @orientation == :side
   end
 
   def spacer_style
@@ -46,7 +57,7 @@ class Whose::NavComponent < ViewComponent::Base
   end
 
   def menu?
-    @orientation != :bottom
+    %i[horizontal vertical].include?(@orientation)
   end
 
   def style
