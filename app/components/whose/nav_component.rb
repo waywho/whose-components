@@ -6,7 +6,7 @@ class Whose::NavComponent < ViewComponent::Base
   ORIENTATION_STYLES = {
     horizontal: {
       root: "#{BAR_STYLE} w-full border-b px-4 py-3",
-      list: "hidden flex-1 items-center gap-1 md:flex",
+      list: "hidden flex-1 items-center gap-1 md:flex [&_[aria-current=page]]:bg-transparent",
       actions: "hidden items-center gap-2 md:flex"
     },
     vertical: {
@@ -20,7 +20,7 @@ class Whose::NavComponent < ViewComponent::Base
     },
     side: {
       root: "hidden w-60 shrink-0 flex-col gap-2 border-r border-border bg-surface px-4 py-6 font-sans text-fg md:flex",
-      list: "flex flex-col gap-1"
+      list: "flex flex-col gap-1 [&_a]:font-normal [&_a[aria-current=page]]:font-semibold"
     }
   }.freeze
 
