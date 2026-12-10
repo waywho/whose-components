@@ -61,7 +61,7 @@ class Whose::SkeletonComponentTest < ViewComponent::TestCase
   def test_skeleton_field_has_the_box_of_a_text_field
     render_inline(Whose::SkeletonComponent.new(fields: 1))
 
-    assert_selector "[role=status] > div > div.border.px-3.py-2.bg-skeleton.motion-safe\\:animate-pulse", count: 1
+    assert_selector "[role=status] > div > div.border.px-3.py-1\\.5.text-sm.bg-skeleton.motion-safe\\:animate-pulse", count: 1
   end
 
   def test_skeleton_renders_lines_and_then_fields
