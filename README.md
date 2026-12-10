@@ -208,8 +208,8 @@ The base layer sets the heading sizes, so an app view puts no size class on a he
 | Class | Size | Use |
 |---|---|---|
 | `text-xs` | 12px | badge, tooltip, caption |
-| `text-sm` | 14px | form label, hint, error, metadata, table column header, code, button |
-| `text-base` | 16px | body, table cell, input, list row title, modal, flash, nav item |
+| `text-sm` | 14px | form label, input, hint, error, metadata, table column header, code, button |
+| `text-base` | 16px | body, table cell, list row title, modal, flash, nav item, input on an iPhone |
 | `text-lg` | 18px | `h3` |
 | `text-xl` | 20px | `h2`: card title, dialog title |
 | `text-2xl` | 24px | `h1`: page title |

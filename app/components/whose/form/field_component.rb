@@ -1,15 +1,18 @@
 # frozen_string_literal: true
 
 class Whose::Form::FieldComponent < ViewComponent::Base
+  # Safari on an iPhone zooms the page when a person taps an input with text smaller than 16px.
+  IPHONE_TEXT = "supports-[-webkit-touch-callout:none]:max-md:text-base/5"
   CLASSES = {
-    input: "block w-full rounded-box border border-field-border bg-surface px-3 py-2 text-fg font-sans " \
+    input: "block w-full rounded-box border border-field-border bg-surface px-3 py-1.5 text-sm text-fg font-sans " \
+           "#{IPHONE_TEXT} " \
            "placeholder:text-muted aria-invalid:border-negative " \
            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     textarea: "min-h-24 field-sizing-content",
     file: "file:mr-3 file:rounded-box file:border-0 file:bg-accent-soft file:px-3 file:py-1 file:text-accent-text",
     check: "size-4 rounded-box border border-field-border accent-accent " \
            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-    color: "h-10 cursor-pointer p-1!",
+    color: "h-8.5 cursor-pointer p-1!",
     radio: "size-4 rounded-full border border-field-border accent-accent " \
            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     toggle: "h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-border transition-colors checked:bg-accent " \
