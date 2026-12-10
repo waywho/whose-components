@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-10
+### Changed
+- Give inputs 14px text and buttons the Primer padding
+
 ## [0.6.1] - 2026-12-09
 ### Added
 - `--whose-secondary`: the fill of the secondary button. It is `--whose-subtle` unless the theme sets it.
@@ -209,7 +213,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/waywho/whose-components/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/waywho/whose-components/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/waywho/whose-components/compare/v0.5.3...v0.6.0
 [0.5.3]: https://github.com/waywho/whose-components/compare/v0.5.2...v0.5.3
