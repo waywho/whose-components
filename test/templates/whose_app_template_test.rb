@@ -123,6 +123,22 @@ class WhoseAppTemplateTest < ActiveSupport::TestCase
     assert_not File.exist?(File.join(app_path, "app/controllers/pages_controller.rb"))
   end
 
+  test "writes config/hosts.yml with --include-hosts" do
+    generate_app("--no-auth", "--include-hosts")
+
+    assert_equal({ "test" => { "app" => "www.example.com" }, "development" => { "app" => "demo.localhost" },
+                   "staging" => { "app" => nil }, "production" => { "app" => "demo.example.com" } },
+                 YAML.load(app_file("config/hosts.yml")))
+    assert_includes app_file("config/application.rb"), "config.x.hosts = config_for(:hosts)"
+  end
+
+  test "writes no config/hosts.yml without --include-hosts" do
+    generate_app("--no-auth")
+
+    assert_not File.exist?(File.join(app_path, "config/hosts.yml"))
+    assert_not_includes app_file("config/application.rb"), "config_for(:hosts)"
+  end
+
   private
 
   def template_ref(url)

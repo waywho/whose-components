@@ -30,7 +30,7 @@ rails new myapp --auth --root pages#home
 
 - The URL in `~/.railsrc` names the version of your checkout. After a new release, run `git pull` and `bin/install-railsrc` again.
 - If `~/.railsrc` has other settings, the script stops. Add `--force` to replace the file.
-- Keep `--auth`, `--no-auth`, `--root` and `--component-gem-path` on the command line. The template does not see these flags in `~/.railsrc`.
+- Keep `--auth`, `--no-auth`, `--root`, `--include-hosts` and `--component-gem-path` on the command line. The template does not see these flags in `~/.railsrc`.
 - To make an app without these defaults, add `--no-rc` to `rails new`.
 
 The URL names a ref: a tag, a branch, or `refs/tags/<tag>` or `refs/heads/<branch>`. The gem and the template files both come from that ref. A branch name that has a slash does not work.
@@ -42,6 +42,8 @@ If you pass `--skip-bundle`, the template prints the commands that you must run 
 The template asks if the app needs sign-in. Add `--auth` or `--no-auth` to answer without the prompt.
 
 Add `--component-gem-path /path/to/whose-components` to install the gem from a local checkout instead of GitHub.
+
+Add `--include-hosts` to write `config/hosts.yml`, with the blocks `test`, `development`, `staging` and `production`. Put each host that the app needs into it, not into the credentials. The template adds `config.x.hosts = config_for(:hosts)`. The app then reads a host with `Rails.configuration.x.hosts.app`. The `staging` block has no values.
 
 ## Form layouts
 `whose_form_with` takes a `layout:` option. An unknown layout raises `ArgumentError`.

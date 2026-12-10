@@ -82,6 +82,11 @@ remove_dir "app/assets/stylesheets"
 
 gsub_file "test/test_helper.rb", /^ *# Setup all fixtures.*\n *fixtures :all\n/, "    include FactoryBot::Syntax::Methods\n"
 
+if ARGV.include?("--include-hosts")
+  template "config/hosts.yml.tt", "config/hosts.yml"
+  environment "config.x.hosts = config_for(:hosts)"
+end
+
 template "CLAUDE.md.tt", "CLAUDE.md"
 directory ".claude", ".claude"
 
