@@ -3,3 +3,7 @@
     - if @icon
       %span.shrink-0= @icon
     %span= @label
+  - if items?
+    %ul.mt-1.ms-4.hidden.flex-col.gap-1.border-l.border-border.ps-2{ class: "in-[dialog]:flex" }
+      - items.each do |item|
+        = item

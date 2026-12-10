@@ -1,6 +1,8 @@
 %nav{ attributes }
   - if brand? && menu?
     .shrink-0.font-semibold{ data: { slot: "brand" } }= brand
+  - if side? && label
+    .px-3.text-xs.font-semibold.uppercase.tracking-wide.text-muted{ data: { slot: "label" } }= label
   %ul{ class: style[:list] }
     - items.each do |item|
       = item

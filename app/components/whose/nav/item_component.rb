@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Whose::Nav::ItemComponent < ViewComponent::Base
+  renders_many :items, Whose::Nav::ItemComponent
+
   def initialize(label:, href:, icon: nil, active: nil, **html_attributes)
     @label = label
     @href = href

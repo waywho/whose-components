@@ -69,6 +69,34 @@ class Whose::NavComponentTest < ViewComponent::TestCase
     assert_selector "nav#x.extra.flex[data-turbo-permanent][aria-label=Main]"
   end
 
+  def test_side_shows_its_label_as_heading_and_name
+    render_inline(Whose::NavComponent.new(orientation: :side, label: "Documents")) do |nav|
+      nav.with_item(label: "All documents", href: "/documents")
+    end
+
+    assert_selector "nav[aria-label=Documents] [data-slot=label]", text: "Documents"
+    assert_selector "nav a[href='/documents']", text: "All documents"
+  end
+
+  def test_side_has_no_menu_button_or_dialog
+    render_inline(Whose::NavComponent.new(orientation: :side, label: "Documents")) do |nav|
+      nav.with_item(label: "All documents", href: "/documents")
+    end
+
+    assert_no_selector "button[aria-label='Open menu']"
+    assert_no_selector "dialog", visible: :all
+  end
+
+  def test_menu_nests_sub_items_under_their_item
+    render_inline(Whose::NavComponent.new) do |nav|
+      nav.with_item(label: "Documents", href: "/documents") do |item|
+        item.with_item(label: "pricing", href: "/documents?tag=pricing")
+      end
+    end
+
+    assert_selector "dialog li:has(> a[href='/documents']) > ul a[href='/documents?tag=pricing']", text: "pricing", visible: :all
+  end
+
   def test_unknown_orientation_raises
     assert_raises(ArgumentError) { Whose::NavComponent.new(orientation: :diagonal) }
   end
