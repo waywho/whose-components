@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - The app template flag `--include-hosts`. It writes `config/hosts.yml` with the blocks `test`, `development`, `staging` and `production`, and loads it into `config.x.hosts`.
+- Add --include-hosts to the app template
 
 ## [0.6.4] - 2026-12-10
 ### Added
