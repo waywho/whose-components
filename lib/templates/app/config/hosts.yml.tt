@@ -1,0 +1,11 @@
+test:
+  app: www.example.com
+
+development:
+  app: <%= app_name.dasherize %>.localhost
+
+staging:
+  app:
+
+production:
+  app: <%= app_name.dasherize %>.example.com
