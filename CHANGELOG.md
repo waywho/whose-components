@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-10
+### Added
+- `Whose::DropdownComponent` and the `dropdown_component` helper: `dropdown_component(label:) { |dropdown| dropdown.with_item(label:, href:, active:) }`.
+- The list uses the HTML `popover="auto"` attribute, so the browser opens it, and closes it on Esc or a click outside.
+- CSS anchor positioning puts the list under its button. It uses `anchor()`, not `position-area`, because Firefox supports `position-area` only partly. Each dropdown gets its own anchor name in an inline `style`.
+- The active item gets `aria-current="page"` and the soft accent background.
+- The button uses `icon_component` with `caret-down`.
+### Changed
+- The README lists `dropdown_component` with the other helpers.
+
 ## [0.6.3] - 2026-12-10
 ### Added
 - `orientation: :side`: a column with a line on its right side, hidden below `md`, with no menu button. Its `label:` shows as a small upper-case heading and is the `aria-label` of the nav.
@@ -221,7 +231,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.3...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.4...HEAD
+[0.6.4]: https://github.com/waywho/whose-components/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/waywho/whose-components/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/waywho/whose-components/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/waywho/whose-components/compare/v0.6.0...v0.6.1
