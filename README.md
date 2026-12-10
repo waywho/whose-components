@@ -84,7 +84,7 @@ Each component has a view helper. The helper name is the component class name in
 
 - `button_component`, `link_component`, `badge_component`, `card_component`
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
-- `modal_component`, `offcanvas_component`, `tooltip_component`
+- `modal_component`, `offcanvas_component`, `tooltip_component`, `dropdown_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
 - `table_component`, `table_row_component`, `message_component`, `icon_component`
 
