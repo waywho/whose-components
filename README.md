@@ -133,6 +133,8 @@ With `--auth`, the generator also does these things:
 - Adds `whose_authentication` to `config/routes.rb`. It defines the routes for `session`, `registration`, `confirmations` and `passwords`.
 - Adds a sign-out button to the nav in the layout. Only a signed-in user sees it.
 
+For an app with no passwords, such as an app that signs in with an emailed code or a passkey, include `Whose::Account` in `User` instead of `Whose::Authenticatable`. `Whose::Account` gives the email, the names, the sessions and the email confirmation, but no `has_secure_password` and no password validation. The `users` table then needs no `password_digest` column. The sign-in, sign-up and password views and routes of the gem use passwords, so the app brings its own sign-in and does not call `whose_authentication`.
+
 ## Auth views
 To change the auth views, copy them into your app:
 
