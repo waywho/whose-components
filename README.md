@@ -86,7 +86,7 @@ Each component has a view helper. The helper name is the component class name in
 
 - `button_component`, `link_component`, `badge_component`, `card_component`
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
-- `modal_component`, `offcanvas_component`, `tooltip_component`, `dropdown_component`
+- `modal_component`, `offcanvas_component`, `tooltip_component`, `dropdown_component`, `combobox_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
 - `table_component`, `table_row_component`, `message_component`, `icon_component`
 
@@ -98,6 +98,15 @@ Each component has a view helper. The helper name is the component class name in
 ```
 
 `whose_form_with` wraps `form_with` and is not a component.
+
+### Combobox
+`combobox_component` is a text field with a list of suggestions. A person can pick an option or type any text. An option can have other words that find it. Other HTML attributes, such as `data:`, go to the input.
+
+```haml
+= combobox_component(label: "AI tool", options: ["Claude", ["ChatGPT", ["gpt", "openai"]]], data: { action: "input->guide#show" })
+```
+
+The input sends an `input` event when a person types and when a person picks an option.
 
 ## Installation
 Add the gem to your Gemfile:
