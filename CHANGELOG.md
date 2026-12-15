@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-15
+### Added
+- `combobox_component(label:, options:, **html_attributes)`. The HTML attributes, such as `name:`, `value:` and `data:`, go to the input.
+- An option can have other words that find it: `["ChatGPT", ["gpt", "openai"]]`.
+- The list has the full width of the field. It closes when a person types the full name of an option, presses Escape or leaves the field.
+- The arrow keys mark an option, and Enter picks it. The roles and ARIA attributes follow the combobox pattern.
+- The input sends an `input` event when a person types and when a person picks an option.
+- The `whose-combobox` Stimulus controller. The gem needs its own, because a browser draws the `<datalist>` list with no regard for our style, and `@stimulus-components` has no combobox.
+
 ## [0.6.5] - 2026-12-10
 ### Added
 - The app template flag `--include-hosts`. It writes `config/hosts.yml` with the blocks `test`, `development`, `staging` and `production`, and loads it into `config.x.hosts`.
@@ -241,7 +250,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.5...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.6...HEAD
+[0.6.6]: https://github.com/waywho/whose-components/compare/v0.6.5...v0.6.6
 [0.6.5]: https://github.com/waywho/whose-components/compare/v0.6.4...v0.6.5
 [0.6.4]: https://github.com/waywho/whose-components/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/waywho/whose-components/compare/v0.6.2...v0.6.3
