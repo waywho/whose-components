@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Security
+- Rails goes from 8.1.4 to 8.1.4.1.
+- `websocket-driver` goes from 0.8.2 to 0.9.2, and `websocket-extensions` from 0.1.5 to 0.3.0.
+- `rack` goes from 3.2.7 to 3.2.9. This replaces the Dependabot PR #62, which stops at 3.2.8.
+- `puma` goes from 8.0.2 to 8.2.0. `bundler-audit` reported it.
+- `nokogiri` goes from 1.19.4 to 1.19.7, `loofah` from 2.25.2 to 2.25.3, `rails-html-sanitizer` from 1.7.1 to 1.7.2, and `addressable` from 2.9.2 to 2.10.0.
 
 ## [0.6.6] - 2026-12-15
 ### Added
