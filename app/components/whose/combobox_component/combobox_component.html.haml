@@ -1,0 +1,9 @@
+.flex.flex-col.gap-1{ data: { controller: "whose-combobox" } }
+  %label{ for: id, class: Whose::Form::FieldComponent::LABEL_CLASSES[:vertical] }= label
+  .relative
+    %input{ input_attributes }
+    .pointer-events-none.absolute.inset-y-0.right-0.flex.items-center.pr-3.text-fg
+      = render Whose::IconComponent.new("caret-down", size: :sm)
+    %ul.absolute.inset-x-0.top-full.z-10.mt-1.flex.max-h-96.flex-col.gap-1.overflow-auto.rounded-box.border.border-border.bg-surface.p-2.shadow-lg{ id: list_id, role: "listbox", hidden: true, aria: { label: }, data: { whose_combobox_target: "list", action: "mousedown->whose-combobox#keepFocus click->whose-combobox#pick" } }
+      - options.each_with_index do |(option, words), index|
+        %li.cursor-pointer.rounded-box.px-3.py-2.text-sm.font-semibold.text-fg.hover:bg-accent-soft.hover:text-accent-text.aria-selected:bg-accent-soft.aria-selected:text-accent-text{ id: "#{list_id}-#{index}", role: "option", aria: { selected: "false" }, data: { whose_combobox_target: "option", words: } }= option

@@ -21,4 +21,5 @@ module Whose::ComponentHelper
   def message_component(*, **, &) = render(Whose::MessageComponent.new(*, **), &)
   def icon_component(*, **, &) = render(Whose::IconComponent.new(*, **), &)
   def dropdown_component(*, **, &) = render(Whose::DropdownComponent.new(*, **), &)
+  def combobox_component(*, **, &) = render(Whose::ComboboxComponent.new(*, **), &)
 end
