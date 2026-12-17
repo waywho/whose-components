@@ -17,7 +17,8 @@ bin/brakeman                 # Scan for security problems
 - After a change, run the related tests and `bin/rubocop`. Run them again just
   before each commit, even when the code did not change since the last run.
 - Never commit to `main`. Work on a feature branch.
-- Never commit unless the owner asks. One commit for each completed task.
+- Commit each completed task after a full review, without asking. Keep commits
+  local. Push once, when the branch is complete or when the owner asks.
 - A commit message is one line: a subject and nothing else.
 - Explain the approach before a large change.
 - Keep pull requests small and about one topic.
