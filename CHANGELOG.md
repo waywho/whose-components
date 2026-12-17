@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- A merge rule in the `Workflow` section of the app template's `CLAUDE.md`. If the owner did not ask for the merge, Claude gives the pull request link. Claude then asks for confirmation before it merges. Auto-merge follows the same rule.
 ### Changed
 - Claude commits each completed task after a full review, without a request. It keeps the commits local, and pushes once when the branch is complete or when the owner asks.
 - A cloud session also pushes its branch before it ends. Commits that are only in the cloud session can be lost.
