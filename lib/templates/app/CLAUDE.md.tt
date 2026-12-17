@@ -18,7 +18,8 @@ bin/brakeman                 # Scan for security problems
   before each commit, even when the code did not change since the last run.
 - Never commit to `main`. Work on a feature branch.
 - Commit each completed task after a full review, without asking. Keep commits
-  local. Push once, when the branch is complete or when the owner asks.
+  local. Push once, when the branch is complete or when the owner asks. In a
+  cloud session, also push the feature branch before the session ends.
 - A commit message is one line: a subject and nothing else.
 - Explain the approach before a large change.
 - Keep pull requests small and about one topic.
