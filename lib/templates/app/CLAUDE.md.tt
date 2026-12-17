@@ -20,6 +20,9 @@ bin/brakeman                 # Scan for security problems
 - Commit each completed task after a full review, without asking. Keep commits
   local. Push once, when the branch is complete or when the owner asks. In a
   cloud session, also push the feature branch before the session ends.
+- Merge a pull request only when the owner asks for it or confirms it. If the
+  owner did not ask, give the link and ask first. Auto-merge follows the same
+  rule.
 - A commit message is one line: a subject and nothing else.
 - Explain the approach before a large change.
 - Keep pull requests small and about one topic.
