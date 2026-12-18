@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Edits the Rails credentials of one environment with the key from the main checkout.
+# A worktree has no key files, because Git ignores config/credentials/*.key.
+set -euo pipefail
+
+environment="${1:?Usage: bin/cred-edit <environment>}"
+main_checkout="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+key_file="$main_checkout/config/credentials/$environment.key"
+[ -f "$key_file" ] || { echo "No key file at $key_file." >&2; exit 1; }
+
+EDITOR="${EDITOR:-code --wait}" RAILS_MASTER_KEY="$(cat "$key_file")" exec bin/rails credentials:edit --environment "$environment"
