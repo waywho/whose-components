@@ -24,7 +24,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.0.9
+          ruby-version: 4.0.10
 
       # Trusted publishing: RubyGems trusts this workflow through OIDC, so no API key is stored.
       # RubyGems needs the owner account only for the first push of a new gem.

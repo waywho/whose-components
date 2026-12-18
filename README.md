@@ -311,7 +311,7 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 The `docs/` folder holds the docs app. It shows each component in Lookbook, and the gem's tests run against it.
 
 ### What you need
-- Ruby 3.4.7, the version that CI uses.
+- Ruby 4.0.10, the version that CI uses.
 - Google Chrome, for the system tests.
 
 ### First setup
