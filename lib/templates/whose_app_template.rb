@@ -89,6 +89,10 @@ end
 
 template "CLAUDE.md.tt", "CLAUDE.md"
 directory ".claude", ".claude"
+unless options[:skip_ci]
+  template ".github/workflows/ci.yml.tt", ".github/workflows/ci.yml", force: true if options[:database] == "postgresql"
+  template ".github/dependabot.yml.tt", ".github/dependabot.yml", force: true
+end
 
 route %(mount Lookbook::Engine, at: "/lookbook" if Rails.env.development?)
 

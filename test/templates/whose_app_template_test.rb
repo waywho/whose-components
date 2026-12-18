@@ -48,6 +48,50 @@ class WhoseAppTemplateTest < ActiveSupport::TestCase
     assert_path_exists File.join(app_path, ".claude/skills/asd-ste100/SKILL.md")
   end
 
+  test "writes its own CI workflow for pull requests with a build job" do
+    generate_app("--no-auth")
+
+    assert_match(/^on:\n  pull_request:\n\n/, app_file(".github/workflows/ci.yml"))
+    ci = YAML.load(app_file(".github/workflows/ci.yml"))
+    assert_equal %w[scan_ruby scan_js lint test system-test build], ci["jobs"].keys
+    assert_equal "postgres", ci.dig("jobs", "test", "services", "postgres", "image")
+  end
+
+  test "runs only the scanners that the app has" do
+    generate_app("--no-auth", "--skip-bundler-audit")
+
+    steps = YAML.load(app_file(".github/workflows/ci.yml")).dig("jobs", "scan_ruby", "steps").map { it["run"] }
+    assert_includes steps, "bin/brakeman --no-pager"
+    assert_not_includes steps, "bin/bundler-audit"
+  end
+
+  test "keeps the CI workflow of Rails for a database other than PostgreSQL" do
+    generate_app("--no-auth", "-d", "sqlite3")
+
+    assert_not_includes YAML.load(app_file(".github/workflows/ci.yml"))["jobs"].keys, "build"
+  end
+
+  test "writes its own Dependabot settings with grouped updates" do
+    generate_app("--no-auth")
+
+    updates = YAML.load(app_file(".github/dependabot.yml"))["updates"]
+    assert_equal %w[bundler docker github-actions], updates.map { it["package-ecosystem"] }
+    assert_equal %w[production development-test security], updates.first["groups"].keys
+    assert_equal %w[ci], updates.last["groups"].keys
+  end
+
+  test "leaves Docker out of the Dependabot settings with --skip-docker" do
+    generate_app("--no-auth", "--skip-docker")
+
+    assert_equal %w[bundler github-actions], YAML.load(app_file(".github/dependabot.yml"))["updates"].map { it["package-ecosystem"] }
+  end
+
+  test "writes no CI files with --skip-ci" do
+    generate_app("--no-auth", "--skip-ci")
+
+    assert_not File.exist?(File.join(app_path, ".github"))
+  end
+
   test "installs the gem from --component-gem-path and needs no prompt without sign-in" do
     generate_app("--no-auth", "--component-gem-path", "/src/whose-components")
 
