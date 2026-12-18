@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Claude commits each completed task after a full review, without a request. It keeps the commits local, and pushes once when the branch is complete or when the owner asks.
 - A cloud session also pushes its branch before it ends. Commits that are only in the cloud session can be lost.
+- The `ci`, `release` and `publish` workflows use Ruby 4.0.10, not 4.0.9.
+- The README says that CI uses Ruby 4.0.10. Before, it said 3.4.7.
 ### Security
 - Rails goes from 8.1.4 to 8.1.4.1.
 - `websocket-driver` goes from 0.8.2 to 0.9.2, and `websocket-extensions` from 0.1.5 to 0.3.0.
