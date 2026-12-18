@@ -45,6 +45,8 @@ Add `--component-gem-path /path/to/whose-components` to install the gem from a l
 
 Add `--include-hosts` to write `config/hosts.yml`, with the blocks `test`, `development`, `staging` and `production`. Put each host that the app needs into it, not into the credentials. The template adds `config.x.hosts = config_for(:hosts)`. The app then reads a host with `Rails.configuration.x.hosts.app`. The `staging` block has no values.
 
+The template adds `bin/cred-edit`. Run `bin/cred-edit production` to edit the credentials of one environment. It reads the key from `config/credentials/<environment>.key` in the main checkout, so it also works in a Git worktree.
+
 ## Form layouts
 `whose_form_with` takes a `layout:` option. An unknown layout raises `ArgumentError`.
 

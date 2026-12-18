@@ -89,6 +89,7 @@ end
 
 template "CLAUDE.md.tt", "CLAUDE.md"
 directory ".claude", ".claude"
+copy_file "bin/cred-edit", mode: :preserve
 
 route %(mount Lookbook::Engine, at: "/lookbook" if Rails.env.development?)
 
