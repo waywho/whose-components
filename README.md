@@ -51,6 +51,8 @@ The template replaces the GitHub files of `rails new`:
 - `.github/dependabot.yml` checks the gems, the Docker image and the GitHub Actions each week. With `--skip-docker`, it does not check a Docker image. It puts the minor and patch updates of the gems in groups, and all updates of the GitHub Actions in one group.
 - With `--skip-ci`, the template writes neither file.
 
+The template adds `bin/cred-edit`. Run `bin/cred-edit production` to edit the credentials of one environment. It reads the key from `config/credentials/<environment>.key` in the main checkout, so it also works in a Git worktree.
+
 ## Form layouts
 `whose_form_with` takes a `layout:` option. An unknown layout raises `ArgumentError`.
 
@@ -317,7 +319,7 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 The `docs/` folder holds the docs app. It shows each component in Lookbook, and the gem's tests run against it.
 
 ### What you need
-- Ruby 3.4.7, the version that CI uses.
+- Ruby 4.0.10, the version that CI uses.
 - Google Chrome, for the system tests.
 
 ### First setup

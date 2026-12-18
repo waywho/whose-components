@@ -92,6 +92,13 @@ class WhoseAppTemplateTest < ActiveSupport::TestCase
     assert_not File.exist?(File.join(app_path, ".github"))
   end
 
+  test "adds an executable bin/cred-edit" do
+    generate_app("--no-auth")
+
+    assert File.executable?(File.join(app_path, "bin/cred-edit"))
+    assert_includes app_file("bin/cred-edit"), "bin/rails credentials:edit --environment"
+  end
+
   test "installs the gem from --component-gem-path and needs no prompt without sign-in" do
     generate_app("--no-auth", "--component-gem-path", "/src/whose-components")
 
