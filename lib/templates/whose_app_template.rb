@@ -41,7 +41,7 @@ gsub_file "Gemfile", /^((?:# )?gem "(?!rails")[^"]+")(?:, "[^"]+")+/, '\1'
 
 gem "haml-rails"
 gem "view_component"
-gem "pagy", "~> 43"
+gem "pagy"
 if gem_path
   gem "whose-components", path: gem_path
 elsif template_ref

@@ -22,7 +22,7 @@ class WhoseAppTemplateTest < ActiveSupport::TestCase
     gemfile = app_file("Gemfile")
     assert_includes gemfile, %(gem "haml-rails")
     assert_includes gemfile, %(gem "view_component")
-    assert_includes gemfile, %(gem "pagy", "~> 43")
+    assert_includes gemfile, %(gem "pagy"\n)
     assert_match(/group :development, :test do.*gem "factory_bot_rails".*gem "faker"/m, gemfile)
     assert_match(/group :development do\n  gem "lookbook"\n  gem "letter_opener"/, gemfile)
 
@@ -48,10 +48,10 @@ class WhoseAppTemplateTest < ActiveSupport::TestCase
     assert_path_exists File.join(app_path, ".claude/skills/asd-ste100/SKILL.md")
   end
 
-  test "sets a version only for rails and pagy" do
+  test "sets a version only for rails" do
     generate_app("--auth")
 
-    assert_equal %w[rails pagy], app_file("Gemfile").scan(/^(?:# )?gem "([^"]+)", "/).flatten
+    assert_equal %w[rails], app_file("Gemfile").scan(/^(?:# )?gem "([^"]+)", "/).flatten
   end
 
   test "adds an executable bin/cred-edit" do
