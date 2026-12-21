@@ -48,6 +48,12 @@ class WhoseAppTemplateTest < ActiveSupport::TestCase
     assert_path_exists File.join(app_path, ".claude/skills/asd-ste100/SKILL.md")
   end
 
+  test "sets a version only for rails and pagy" do
+    generate_app("--auth")
+
+    assert_equal %w[rails pagy], app_file("Gemfile").scan(/^(?:# )?gem "([^"]+)", "/).flatten
+  end
+
   test "adds an executable bin/cred-edit" do
     generate_app("--no-auth")
 
