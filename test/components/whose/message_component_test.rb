@@ -22,7 +22,7 @@ class Whose::MessageComponentTest < ViewComponent::TestCase
   end
 
   def test_other_variants_have_status_role
-    %i[neutral positive warning].each do |variant|
+    %i[neutral positive warning info].each do |variant|
       render_inline(Whose::MessageComponent.new(variant:)) { "Saved." }
 
       assert_selector "div[role='status']", text: "Saved."
@@ -36,11 +36,17 @@ class Whose::MessageComponentTest < ViewComponent::TestCase
   end
 
   def test_message_shows_the_phosphor_icon_of_each_variant
-    { neutral: "info", positive: "check-circle", negative: "warning-octagon", warning: "warning" }.each do |variant, icon|
+    { neutral: "info", positive: "check-circle", negative: "warning-octagon", warning: "warning", info: "info" }.each do |variant, icon|
       render_inline(Whose::MessageComponent.new(variant:)) { "Saved." }
 
       assert_selector "svg[data-icon='#{icon}']"
     end
+  end
+
+  def test_info_message_has_info_colours
+    render_inline(Whose::MessageComponent.new(variant: :info)) { "Why we ask." }
+
+    assert_selector "div.bg-info-soft.border-info svg.text-info[data-icon='info']"
   end
 
   def test_message_passes_html_attributes_through

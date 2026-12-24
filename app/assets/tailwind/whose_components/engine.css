@@ -34,6 +34,8 @@
   --whose-negative-soft: var(--color-red-100);
   --whose-warning: var(--color-amber-700);
   --whose-warning-soft: var(--color-amber-100);
+  --whose-info: var(--color-sky-700);
+  --whose-info-soft: var(--color-sky-100);
   --whose-backdrop: color-mix(in oklab, var(--color-black) 50%, transparent);
   --whose-radius: 0.375rem;
   --whose-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -58,6 +60,8 @@
     --whose-negative-soft: var(--color-red-950);
     --whose-warning: var(--color-amber-300);
     --whose-warning-soft: var(--color-amber-950);
+    --whose-info: var(--color-sky-300);
+    --whose-info-soft: var(--color-sky-950);
     --whose-backdrop: color-mix(in oklab, var(--color-black) 70%, transparent);
   }
 }
@@ -85,6 +89,8 @@
   --color-negative-soft: var(--whose-negative-soft);
   --color-warning: var(--whose-warning);
   --color-warning-soft: var(--whose-warning-soft);
+  --color-info: var(--whose-info);
+  --color-info-soft: var(--whose-info-soft);
   --color-backdrop: var(--whose-backdrop);
   --radius-box: var(--whose-radius);
   --font-sans: var(--whose-font-sans);
