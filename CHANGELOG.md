@@ -6,21 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.6.7] - 2026-12-24
 ### Added
 - A merge rule in the `Workflow` section of the app template's `CLAUDE.md`. If the owner did not ask for the merge, Claude gives the pull request link. Claude then asks for confirmation before it merges. Auto-merge follows the same rule.
 - The template copies `bin/cred-edit` into each new app, with its execute bit. The script is the same as `bin/cred-edit` in `hub`, `site` and `deployer`.
 - The README says how to run `bin/cred-edit`.
+- Theme tokens `--whose-info` and `--whose-info-soft` (sky 700/100 in light mode, sky 300/950 in dark mode), with the classes `bg-info-soft`, `border-info` and `text-info`.
+- `variant: :info` on `message_component`, with the `info` icon and `role="status"`.
+- `collapsible_message_component(title:, variant: :neutral, expand_label: nil, collapse_label: nil, **html_attributes)`. The box is closed on load. By default, a chevron on the right turns when the box opens. With `expand_label:`, a text link shows in place of the chevron, and `collapse_label:` shows while the box is open. Without `collapse_label:`, the box shows `expand_label:` in the two states.
+- Lookbook previews for the collapsible message and the info message.
 ### Changed
 - Claude commits each completed task after a full review, without a request. It keeps the commits local, and pushes once when the branch is complete or when the owner asks.
 - A cloud session also pushes its branch before it ends. Commits that are only in the cloud session can be lost.
 - The `ci`, `release` and `publish` workflows use Ruby 4.0.10, not 4.0.9.
 - The README says that CI uses Ruby 4.0.10. Before, it said 3.4.7.
+- `info` and `info-soft` are in the theme colour list of `Whose.merge_classes`.
 ### Security
 - Rails goes from 8.1.4 to 8.1.4.1.
 - `websocket-driver` goes from 0.8.2 to 0.9.2, and `websocket-extensions` from 0.1.5 to 0.3.0.
 - `rack` goes from 3.2.7 to 3.2.9. This replaces the Dependabot PR #62, which stops at 3.2.8.
 - `puma` goes from 8.0.2 to 8.2.0. `bundler-audit` reported it.
 - `nokogiri` goes from 1.19.4 to 1.19.7, `loofah` from 2.25.2 to 2.25.3, `rails-html-sanitizer` from 1.7.1 to 1.7.2, and `addressable` from 2.9.2 to 2.10.0.
+- A closed box has the same padding at the top and at the bottom. The `<details>` element gets `block gap-0 p-0` merged over the message base classes, and the padding is on the summary and on the body. In Chrome, a closed box measures 50 px with a 48 px summary.
+- The dark mode colours: I checked the previews in Chrome with the dark colour scheme. The info box is sky 950 with a sky 300 border and icon.
 
 ## [0.6.6] - 2026-12-15
 ### Added
@@ -265,7 +274,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.6...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.7...HEAD
+[0.6.7]: https://github.com/waywho/whose-components/compare/v0.6.6...v0.6.7
 [0.6.6]: https://github.com/waywho/whose-components/compare/v0.6.5...v0.6.6
 [0.6.5]: https://github.com/waywho/whose-components/compare/v0.6.4...v0.6.5
 [0.6.4]: https://github.com/waywho/whose-components/compare/v0.6.3...v0.6.4
