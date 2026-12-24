@@ -180,7 +180,7 @@ The auth flow never shows whether an email address has an account. Sign-in, sign
 The theme tokens are CSS variables with the prefix `--whose-`, defined in `:root`. Dark mode redefines the colour variables under `prefers-color-scheme: dark`. The variables are:
 
 - Colours: `--whose-canvas`, `--whose-surface`, `--whose-subtle`, `--whose-fg`, `--whose-muted`, `--whose-border`, `--whose-accent`, `--whose-on-accent`, `--whose-accent-soft`, `--whose-accent-text`
-- Status colours: `--whose-positive`, `--whose-negative` and `--whose-warning`, each with a `-soft` variant
+- Status colours: `--whose-positive`, `--whose-negative`, `--whose-warning` and `--whose-info`, each with a `-soft` variant
 - `--whose-field-border`: the edge of an input, a select, a checkbox, a radio button and the secondary button. It is `--whose-border` unless the theme sets it. A theme with a light `--whose-border` sets a darker value here, so that a field edge has 3:1 contrast.
 - `--whose-secondary`: the fill of the secondary button. It is `--whose-subtle` unless the theme sets it.
 - `--whose-secondary-border`: the edge of the secondary button. It is `--whose-field-border` unless the theme sets it. Set it to `transparent` for a secondary button with no edge.
@@ -258,7 +258,7 @@ The theme has two font roles. Each role is a token and a Tailwind class:
   The app keeps its data in the browser.
 ```
 
-- `variant:` is `:neutral` (default), `:positive`, `:negative` or `:warning`. An unknown variant raises `ArgumentError`.
+- `variant:` is `:neutral` (default), `:positive`, `:negative`, `:warning` or `:info`. An unknown variant raises `ArgumentError`.
 - The block is the content. With no content, the component renders nothing.
 - A `:negative` message has `role="alert"`. The other variants have `role="status"`.
 - Use `flash_component` for a toast after an action. Use `message_component` for a message that stays in the page.
