@@ -90,7 +90,7 @@ Each component has a view helper. The helper name is the component class name in
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`, `dropdown_component`, `combobox_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
-- `table_component`, `table_row_component`, `message_component`, `icon_component`
+- `table_component`, `table_row_component`, `message_component`, `collapsible_message_component`, `icon_component`
 
 ```erb
 <%= card_component do |card| %>
@@ -262,6 +262,19 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 - The block is the content. With no content, the component renders nothing.
 - A `:negative` message has `role="alert"`. The other variants have `role="status"`.
 - Use `flash_component` for a toast after an action. Use `message_component` for a message that stays in the page.
+
+`collapsible_message_component` is a message box that opens and closes. It is a `<details>` element, so it needs no JavaScript. The box is closed when the page loads, and it shows only the icon and the title. A click on the title row opens the box and shows the content below the title.
+
+```haml
+= collapsible_message_component(title: "Why we ask for your address", variant: :info) do
+  The form needs the address of the land.
+```
+
+- `title:` is the text in the title row. It is necessary.
+- `variant:` takes the same values as `message_component`, with the same colours and icons. An unknown variant raises `ArgumentError`.
+- By default, a chevron on the right turns when the box opens.
+- Give `expand_label:` to show a text link on the right in place of the chevron, for example `"Show details"`. `collapse_label:` is the text when the box is open, for example `"Hide"`. Without `collapse_label:`, the box shows `expand_label:` in the two states.
+- Other HTML attributes go to the `<details>` element. Give `open: true` to show the box open when the page loads.
 
 ## Icons
 `icon_component` renders a [Phosphor](https://phosphoricons.com) icon as an inline SVG. The icon uses the text color.
