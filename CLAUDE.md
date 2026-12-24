@@ -67,6 +67,10 @@ the end. The only difference: the Commands above replace the app commands.
   2026-12-07). The system tests in `test/system/whose/` are only for a
   component with behaviour that needs JavaScript in a browser, such as the
   modal, the offcanvas, the nav and the flash.
+- After each UI change, such as a new component, a new option or a changed
+  preview, take screenshots of its Lookbook preview with Playwright. Show each
+  state that changed, such as closed and open, in light and dark mode. Give
+  the screenshots to the owner with the report (owner, 2026-12-24).
 
 ### Behaviour and JavaScript
 
