@@ -22,4 +22,5 @@ module Whose::ComponentHelper
   def icon_component(*, **, &) = render(Whose::IconComponent.new(*, **), &)
   def dropdown_component(*, **, &) = render(Whose::DropdownComponent.new(*, **), &)
   def combobox_component(*, **, &) = render(Whose::ComboboxComponent.new(*, **), &)
+  def collapsible_message_component(*, **, &) = render(Whose::CollapsibleMessageComponent.new(*, **), &)
 end
