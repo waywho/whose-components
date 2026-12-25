@@ -291,7 +291,7 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 - The component reads each SVG file one time and keeps it in memory. It does not use the asset pipeline.
 
 ## Pagination
-`pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.
+`pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43 or later. The gem does not depend on Pagy. Add `gem "pagy", ">= 43"` to your Gemfile.
 
 - The count text is on the left, for example "Displaying 5 actions" or "Displaying actions 21-30 of 95 in total". Give `item_name:` in the singular. Without it, the text says "items".
 - The page links are on the right. The component shows them only when there is more than one page.
