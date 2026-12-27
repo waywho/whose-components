@@ -320,7 +320,7 @@ The tooltip puts a `<span>` around the button. Give that element the classes for
   = link_component(href: settings_path, aria: { describedby: tooltip.id }) { "Settings" }
 ```
 
-- `placement:` is `:top` (default), `:bottom`, `:left` or `:right`. An unknown placement raises `ArgumentError`.
+- `placement:` is `:top` (default), `:bottom`, `:left` or `:right`. An unknown placement raises `ArgumentError`. With too little space on that side, the tooltip goes to another side.
 - The tooltip uses CSS anchor positioning, so the frame of a table or a list does not cut it off. It needs no JavaScript.
 
 ## Pagination
@@ -351,7 +351,7 @@ The tooltip puts a `<span>` around the button. Give that element the classes for
 
 - The rows are the content of the table. Render each row with `table_row_component`, in the page or alone in a Turbo Stream. A row is a subgrid, so its cells line up with the headers.
 - An `auto` column is never narrower than its longest word or its button. When the columns do not fit, the table scrolls sideways. But Chinese text in a cell can break between any two characters, so use `width: "max-content"` for a short Chinese text that must stay on one line.
-- In a column with its own minimum, such as `minmax(8rem, 2fr)`, a word in plain text breaks when it does not fit. A badge or a button does not break, so put it in an `auto` column. A `minmax(0, 2fr)` column can shrink to nothing on a phone, and each character then goes on its own line, so give the column a minimum.
+- In a column with its own minimum, such as `minmax(8rem, 2fr)`, a word in plain text breaks when it does not fit. A badge or a button does not break, so put it in an `auto` column. A `minmax(0, 2fr)` column can shrink to nothing on a phone. Each character then goes on its own line and covers the next column, so give the column a minimum.
 - Text with the class `truncate` inside a cell makes an `auto` column as wide as the full text. Use `row.with_cell(class: "min-w-0")` to cut the text off.
 - The rows are in an element with the `id` of the table, so `turbo_stream.prepend "actions", action` adds a row.
 - With `pagy:`, the table shows a `pagination_component` above the rows and one below them. The one above has the id `actions_pagination`, and the one below has the id `actions_pagination_bottom`. A Turbo Stream can replace each one there.

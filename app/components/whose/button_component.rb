@@ -45,7 +45,7 @@ class Whose::ButtonComponent < ViewComponent::Base
   def with_tooltip(&) = @tooltip ? render(@tooltip, &) : capture(&)
 
   def described_by_tooltip
-    return {} if @tooltip.nil? || @tooltip.text == @html_attributes.dig(:aria, :label)
+    return {} if @tooltip.nil? || @tooltip.text == @html_attributes.dig(:aria, :label) || @html_attributes.key?(:"aria-describedby")
 
     { aria: { describedby: @tooltip.id } }
   end
