@@ -41,10 +41,10 @@ class Whose::TooltipComponentTest < ViewComponent::TestCase
     assert_match(/\Awhose-tooltip-\h+\z/, page.find("[role=tooltip]", visible: :all)[:id])
   end
 
-  def test_tooltip_shows_only_on_hover_and_focus_of_its_own_wrapper
+  def test_tooltip_shows_only_on_hover_and_keyboard_focus_of_its_own_wrapper
     render_inline(Whose::TooltipComponent.new(text: "Help")) { "Save" }
 
-    assert_selector ".group\\/tooltip > [role=tooltip].invisible.group-hover\\/tooltip\\:visible.group-focus-within\\/tooltip\\:visible"
+    assert_selector ".group\\/tooltip > [role=tooltip].invisible.group-hover\\/tooltip\\:visible.group-has-focus-visible\\/tooltip\\:visible"
   end
 
   def test_tooltip_is_anchored_to_its_wrapper

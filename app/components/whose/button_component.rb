@@ -27,7 +27,7 @@ class Whose::ButtonComponent < ViewComponent::Base
     @disabled = disabled
     @full = full
     @html_attributes = submits_with ? html_attributes.deep_merge(data: { turbo_submits_with: submits_with }) : html_attributes
-    @tooltip = Whose::TooltipComponent.new(class: width_class, **(tooltip.is_a?(Hash) ? tooltip : { text: tooltip })) if tooltip
+    @tooltip = build_tooltip(**(tooltip.is_a?(Hash) ? tooltip : { text: tooltip })) if tooltip
   end
 
   def attributes
@@ -37,6 +37,10 @@ class Whose::ButtonComponent < ViewComponent::Base
   end
 
   private
+
+  def build_tooltip(**options)
+    Whose::TooltipComponent.new(**options, class: Whose.merge_classes(width_class, options[:class]))
+  end
 
   def with_tooltip(&) = @tooltip ? render(@tooltip, &) : capture(&)
 
