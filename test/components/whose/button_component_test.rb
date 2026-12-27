@@ -116,10 +116,16 @@ class Whose::ButtonComponentTest < ViewComponent::TestCase
     assert_equal page.find("[role=tooltip]", text: "Save the draft")[:id], page.find("button", text: "Save")["aria-describedby"]
   end
 
+  def test_a_given_description_takes_the_place_of_the_tooltip
+    render_inline(Whose::ButtonComponent.new(tooltip: "Save the draft", "aria-describedby": "note")) { "Save" }
+
+    assert_selector "button[aria-describedby=note]"
+  end
+
   def test_tooltip_takes_the_options_of_the_tooltip_component
     render_inline(Whose::ButtonComponent.new(tooltip: { text: "Save the draft", placement: :left, id: "hint" })) { "Save" }
 
-    assert_selector "span#hint [role=tooltip].right-\\[anchor\\(left\\)\\]", text: "Save the draft"
+    assert_selector "span#hint [role=tooltip].\\[position-area\\:left\\]", text: "Save the draft"
   end
 
   def test_link_takes_a_tooltip

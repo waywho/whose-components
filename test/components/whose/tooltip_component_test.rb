@@ -55,6 +55,18 @@ class Whose::TooltipComponentTest < ViewComponent::TestCase
     assert_selector "span[style='anchor-name: --#{id}; anchor-scope: --#{id}; color: red'] > [role=tooltip].fixed[style='position-anchor: --#{id}']"
   end
 
+  def test_tooltip_without_space_goes_to_the_other_side
+    render_inline(Whose::TooltipComponent.new(text: "Help")) { "Save" }
+
+    assert_selector "[role=tooltip].\\[position-area\\:top\\].\\[position-try-fallbacks\\:flip-block\\]"
+  end
+
+  def test_text_wraps_in_an_element_that_keeps_its_text_on_one_line
+    render_inline(Whose::TooltipComponent.new(text: "Help", class: "whitespace-nowrap")) { "Save" }
+
+    assert_selector ".whitespace-nowrap > [role=tooltip].whitespace-normal"
+  end
+
   def test_a_copy_of_a_tooltip_stays_at_its_own_wrapper
     render_inline(Whose::TooltipComponent.new(text: "Help")) { "Save" }
 
