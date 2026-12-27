@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- The template removes the version constraints that `rails new` writes for `pg`, `puma`, `bcrypt` and `image_processing`. Rails 8.1.4.1 writes `gem "image_processing", "~> 1.2"`, and the newest release is 2.3.1.
+- The template writes `gem "pagy"`. Before, it wrote `gem "pagy", "~> 43"`.
 
 ## [0.6.11] - 2026-12-27
 ### Changed
