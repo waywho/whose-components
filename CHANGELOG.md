@@ -6,9 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.6.12] - 2026-12-27
 ### Changed
 - The template removes the version constraints that `rails new` writes for `pg`, `puma`, `bcrypt` and `image_processing`. Rails 8.1.4.1 writes `gem "image_processing", "~> 1.2"`, and the newest release is 2.3.1.
 - The template writes `gem "pagy"`. Before, it wrote `gem "pagy", "~> 43"`.
+- The tooltip uses `position-area` for its position. With too little space on one side, it goes to another side.
+### Fixed
+- The edge of the window no longer cuts off a tooltip, for example in the last column of a table.
+- A page can add rows with JavaScript from one `<template>`. The tooltip of the first new row no longer shows at the last new row.
+- A long tooltip in a cell with `whitespace-nowrap` now wraps inside its box.
+- A button with a tooltip keeps a given `"aria-describedby"`.
+- The README now says that a `minmax(0, …)` column can still cover the next column when it shrinks to nothing. The text of 0.6.11 was wrong about this. Give such a column a minimum, for example `minmax(8rem, 2fr)`.
 
 ## [0.6.11] - 2026-12-27
 ### Changed
@@ -313,7 +322,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.11...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.12...HEAD
+[0.6.12]: https://github.com/waywho/whose-components/compare/v0.6.11...v0.6.12
 [0.6.11]: https://github.com/waywho/whose-components/compare/v0.6.10...v0.6.11
 [0.6.10]: https://github.com/waywho/whose-components/compare/v0.6.9...v0.6.10
 [0.6.9]: https://github.com/waywho/whose-components/compare/v0.6.8...v0.6.9
