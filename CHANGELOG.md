@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.11] - 2026-12-27
+### Changed
+- In a `minmax(0, …)` column that shrinks to nothing on a phone, each character now goes on its own line. Before, the text covered the next column. Give such a column a minimum, for example `minmax(8rem, 2fr)`.
+- The README now explains two effects of version 0.6.10. Chinese text in a cell can still break between any two characters, so a short Chinese text that must stay on one line needs `width: "max-content"`. Text with the class `truncate` inside a cell makes an `auto` column as wide as the full text, and `row.with_cell(class: "min-w-0")` cuts the text off.
+### Fixed
+- A long word in the plain text of a cell no longer covers the next column. In a column with its own minimum, such as `minmax(8rem, 2fr)`, the word now breaks.
+- A long Chinese column title in such a column no longer covers the next title. Version 0.6.10 caused this fault.
+
 ## [0.6.10] - 2026-12-27
 ### Changed
 - An `auto` column of `table_component` is never narrower than its longest word or its button. A table with too little space scrolls sideways sooner than before.
@@ -302,7 +310,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.10...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.11...HEAD
+[0.6.11]: https://github.com/waywho/whose-components/compare/v0.6.10...v0.6.11
 [0.6.10]: https://github.com/waywho/whose-components/compare/v0.6.9...v0.6.10
 [0.6.9]: https://github.com/waywho/whose-components/compare/v0.6.8...v0.6.9
 [0.6.8]: https://github.com/waywho/whose-components/compare/v0.6.7...v0.6.8
