@@ -331,12 +331,12 @@ The tooltip puts a `<span>` around the button. Give that element the classes for
 - An app that cannot use Pagy 43 can use Pagy 9, for example an app with a gem that needs `pagy < 10`. The component then calls the `pagy_info` and `pagy_nav` helpers, so add `include Pagy::Frontend` to `ApplicationHelper`.
 
 ## Table
-`table_component` is a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, such as `minmax(0, 2fr)`, and the default is `auto`. A table with no header raises `ArgumentError`.
+`table_component` is a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, such as `minmax(8rem, 2fr)`, and the default is `auto`. A table with no header raises `ArgumentError`.
 
 ```haml
 = table_component(id: "actions", pagy: @pagy, item_name: "action", empty: "No actions yet.") do |table|
   - table.with_header "Status"
-  - table.with_header "Action", width: "minmax(0, 2fr)"
+  - table.with_header "Action", width: "minmax(8rem, 2fr)"
   - table.with_header
   = render @actions
 ```
@@ -350,6 +350,7 @@ The tooltip puts a `<span>` around the button. Give that element the classes for
 ```
 
 - The rows are the content of the table. Render each row with `table_row_component`, in the page or alone in a Turbo Stream. A row is a subgrid, so its cells line up with the headers.
+- An `auto` column is never narrower than its longest word or its button. When the columns do not fit, the table scrolls sideways. A `minmax(0, 2fr)` column can shrink to nothing on a phone, so give it a minimum, such as `8rem`.
 - The rows are in an element with the `id` of the table, so `turbo_stream.prepend "actions", action` adds a row.
 - With `pagy:`, the table shows a `pagination_component` above the rows and one below them. The one above has the id `actions_pagination`, and the one below has the id `actions_pagination_bottom`. A Turbo Stream can replace each one there.
 - `pagination: :top` shows it only above the rows, and `pagination: :bottom` only below. The default is `:both`. An unknown value raises `ArgumentError`.
