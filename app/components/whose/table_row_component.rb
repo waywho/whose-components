@@ -2,7 +2,7 @@
 
 class Whose::TableRowComponent < ViewComponent::Base
   BASE_CLASSES = "#{Whose::TableComponent::SUBGRID_CLASSES} items-start".freeze
-  CELL_CLASSES = "min-w-0 px-4 py-3"
+  CELL_CLASSES = "px-4 py-3"
 
   renders_many :cells, ->(value = nil, **html_attributes, &block) do
     attributes = html_attributes.merge(role: "cell", class: Whose.merge_classes(CELL_CLASSES, html_attributes[:class]))
