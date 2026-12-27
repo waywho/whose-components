@@ -16,10 +16,10 @@ class Whose::TableComponentTest < ViewComponent::TestCase
     assert_selector "[role=columnheader]", text: "Action"
   end
 
-  def test_a_header_does_not_break_inside_a_chinese_word
+  def test_a_header_breaks_inside_a_chinese_word_only_when_it_does_not_fit
     render_inline(Whose::TableComponent.new) { it.with_header("版本") }
 
-    assert_selector "[role=columnheader].break-keep", text: "版本"
+    assert_selector "[role=columnheader].break-keep.wrap-break-word", text: "版本"
   end
 
   def test_the_rows_go_into_a_row_group_with_the_id_of_the_table

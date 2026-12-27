@@ -14,6 +14,12 @@ class Whose::TableRowComponentTest < ViewComponent::TestCase
     assert_selector "[role=cell] a[href='/edit']", text: "Edit"
   end
 
+  def test_a_long_word_breaks_when_it_does_not_fit_in_its_column
+    render_inline(Whose::TableRowComponent.new) { it.with_cell("someone.with.a.long.name@example.com") }
+
+    assert_selector "[role=cell].wrap-break-word"
+  end
+
   def test_passes_html_attributes_to_the_row_and_to_a_cell
     render_inline(Whose::TableRowComponent.new(id: "action_1", class: "bg-subtle")) do |row|
       row.with_cell("Done", class: "text-right")
