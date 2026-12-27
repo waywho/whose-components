@@ -184,6 +184,9 @@ The theme tokens are CSS variables with the prefix `--whose-`, defined in `:root
 - `--whose-field-border`: the edge of an input, a select, a checkbox, a radio button and the secondary button. It is `--whose-border` unless the theme sets it. A theme with a light `--whose-border` sets a darker value here, so that a field edge has 3:1 contrast.
 - `--whose-secondary`: the fill of the secondary button. It is `--whose-subtle` unless the theme sets it.
 - `--whose-secondary-border`: the edge of the secondary button. It is `--whose-field-border` unless the theme sets it. Set it to `transparent` for a secondary button with no edge.
+- `--whose-secondary-hover`: the fill of the secondary button on hover. It is `--whose-accent-soft` unless the theme sets it.
+- `--whose-secondary-hover-text`: the text of the secondary button on hover. It is `--whose-accent-text` unless the theme sets it.
+- `--whose-secondary-hover-border`: the edge of the secondary button on hover. It is `transparent` unless the theme sets it.
 - `--whose-skeleton`: the colour of the `skeleton_component` bars. It is `--whose-border` unless the theme sets it.
 
 - `--whose-box-border`: the edge of a card, a list, a table and a modal. It is `--whose-border` unless the theme sets it.

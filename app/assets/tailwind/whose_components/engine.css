@@ -23,6 +23,9 @@
   --whose-box-shadow: none;
   --whose-secondary: var(--whose-subtle);
   --whose-secondary-border: var(--whose-field-border);
+  --whose-secondary-hover: var(--whose-accent-soft);
+  --whose-secondary-hover-text: var(--whose-accent-text);
+  --whose-secondary-hover-border: transparent;
   --whose-skeleton: var(--whose-border);
   --whose-accent: var(--color-indigo-600);
   --whose-on-accent: var(--color-white);
@@ -78,6 +81,9 @@
   --shadow-box: var(--whose-box-shadow);
   --color-secondary: var(--whose-secondary);
   --color-secondary-border: var(--whose-secondary-border);
+  --color-secondary-hover: var(--whose-secondary-hover);
+  --color-secondary-hover-text: var(--whose-secondary-hover-text);
+  --color-secondary-hover-border: var(--whose-secondary-hover-border);
   --color-skeleton: var(--whose-skeleton);
   --color-accent: var(--whose-accent);
   --color-on-accent: var(--whose-on-accent);
