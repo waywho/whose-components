@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.10] - 2026-12-27
+### Changed
+- An `auto` column of `table_component` is never narrower than its longest word or its button. A table with too little space scrolls sideways sooner than before.
+- A `minmax(0, …)` column gets less space than before in a narrow table, because the `auto` columns keep their width. Give such a column a minimum, for example `minmax(8rem, 2fr)`.
+### Fixed
+- The text of a cell no longer covers the next column in a narrow table.
+- The header background and the row lines no longer stop before the end of the table.
+- A Chinese column title no longer breaks inside a word, such as 版本.
+
 ## [0.6.9] - 2026-12-27
 ### Added
 - `Whose::IconButtonComponent`: a square button with only an icon, for example `icon_button_component(icon: "trash", label: "Delete", variant: :danger)`. `label:` is necessary. It is the name for screen readers and the tooltip. The button is as high as a `button_component` of the same size.
@@ -293,7 +302,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.9...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.10...HEAD
+[0.6.10]: https://github.com/waywho/whose-components/compare/v0.6.9...v0.6.10
 [0.6.9]: https://github.com/waywho/whose-components/compare/v0.6.8...v0.6.9
 [0.6.8]: https://github.com/waywho/whose-components/compare/v0.6.7...v0.6.8
 [0.6.7]: https://github.com/waywho/whose-components/compare/v0.6.6...v0.6.7
