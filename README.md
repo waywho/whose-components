@@ -86,7 +86,7 @@ The error messages are plain English, for example "Enter a value." in place of "
 ## View helpers
 Each component has a view helper. The helper name is the component class name in snake case, without `Whose`. The helper takes the same arguments and block as the component.
 
-- `button_component`, `link_component`, `badge_component`, `card_component`
+- `button_component`, `icon_button_component`, `link_component`, `badge_component`, `card_component`
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`, `dropdown_component`, `combobox_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
@@ -283,15 +283,43 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 `icon_component` renders a [Phosphor](https://phosphoricons.com) icon as an inline SVG. The icon uses the text color.
 
 ```haml
-= button_component(variant: :secondary, aria: { label: "Undo" }) do
-  = icon_component("arrow-counter-clockwise")
+= icon_component("arrow-counter-clockwise")
 ```
 
 - The first argument is the icon name, such as `"check"` or `"arrow-clockwise"`. The gem has 186 icons in `vendor/icons/`. The Lookbook preview "All icons" shows them. An unknown name raises `ArgumentError`.
 - `size:` is `:sm` (16px), `:md` (20px, default) or `:lg` (24px). An unknown size raises `ArgumentError`.
-- With no `label:`, the icon has `aria-hidden="true"`. In the example above, the button has the label, so the icon has none.
+- With no `label:`, the icon has `aria-hidden="true"`.
 - Give `label:` when no text and no parent element tells what the icon means. The icon then has `role="img"` and an `aria-label`.
 - The component reads each SVG file one time and keeps it in memory. It does not use the asset pipeline.
+
+`icon_button_component` is a square button that shows only an icon.
+
+```haml
+= icon_button_component(icon: "trash", label: "Delete", variant: :danger, type: "submit")
+```
+
+- `icon:` is the icon name. `label:` is the text for screen readers and the tooltip. The two are necessary.
+- `tooltip:` replaces the text of the tooltip, or changes its options. See "Tooltip". `tooltip: nil` removes the tooltip.
+- `size:` is `:sm` or `:md` (default). The button is as high as a `button_component` of the same size.
+- The other options are the options of `button_component`, such as `variant:`, `href:` and `disabled:`.
+
+## Tooltip
+A tooltip shows a short text when the pointer is on an element or the element has the keyboard focus. `button_component` and `icon_button_component` take it as an option:
+
+```haml
+= button_component(tooltip: "Save the draft") { "Save" }
+= button_component(tooltip: { text: "Save the draft", placement: :right }) { "Save" }
+```
+
+`tooltip_component` wraps any other component or element. Give the `id` of the tooltip to the element in the block, so that a screen reader reads the text:
+
+```haml
+= tooltip_component(text: "Open the settings") do |tooltip|
+  = link_component(href: settings_path, aria: { describedby: tooltip.id }) { "Settings" }
+```
+
+- `placement:` is `:top` (default), `:bottom`, `:left` or `:right`. An unknown placement raises `ArgumentError`.
+- The tooltip uses CSS anchor positioning, so the frame of a table or a list does not cut it off. It needs no JavaScript.
 
 ## Pagination
 `pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.
