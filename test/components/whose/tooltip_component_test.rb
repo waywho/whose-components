@@ -52,7 +52,13 @@ class Whose::TooltipComponentTest < ViewComponent::TestCase
 
     id = page.find("[role=tooltip]")[:id]
 
-    assert_selector "span[style='anchor-name: --#{id}; color: red'] > [role=tooltip].fixed[style='position-anchor: --#{id}']"
+    assert_selector "span[style='anchor-name: --#{id}; anchor-scope: --#{id}; color: red'] > [role=tooltip].fixed[style='position-anchor: --#{id}']"
+  end
+
+  def test_a_copy_of_a_tooltip_stays_at_its_own_wrapper
+    render_inline(Whose::TooltipComponent.new(text: "Help")) { "Save" }
+
+    assert_selector "span[style*='anchor-scope: --#{page.find("[role=tooltip]")[:id]}']"
   end
 
   def test_placements_use_different_positions
