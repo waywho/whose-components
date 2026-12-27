@@ -45,6 +45,12 @@ Add `--component-gem-path /path/to/whose-components` to install the gem from a l
 
 Add `--include-hosts` to write `config/hosts.yml`, with the blocks `test`, `development`, `staging` and `production`. Put each host that the app needs into it, not into the credentials. The template adds `config.x.hosts = config_for(:hosts)`. The app then reads a host with `Rails.configuration.x.hosts.app`. The `staging` block has no values.
 
+The template replaces the GitHub files of `rails new`:
+
+- `.github/workflows/ci.yml` runs on each pull request. It has the jobs of Rails and a `build` job that precompiles the assets with no credential key, as the Docker build does. The template writes this file only for PostgreSQL. With another database, the app keeps the file of Rails.
+- `.github/dependabot.yml` checks the gems, the Docker image and the GitHub Actions each week. With `--skip-docker`, it does not check a Docker image. It puts the minor and patch updates of the gems in groups, and all updates of the GitHub Actions in one group.
+- With `--skip-ci`, the template writes neither file.
+
 The template adds `bin/cred-edit`. Run `bin/cred-edit production` to edit the credentials of one environment. It reads the key from `config/credentials/<environment>.key` in the main checkout, so it also works in a Git worktree.
 
 ## Form layouts
