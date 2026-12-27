@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.9] - 2026-12-27
+### Added
+- `Whose::IconButtonComponent`: a square button with only an icon, for example `icon_button_component(icon: "trash", label: "Delete", variant: :danger)`. `label:` is necessary. It is the name for screen readers and the tooltip. The button is as high as a `button_component` of the same size.
+- `tooltip:` on `Whose::ButtonComponent`. It takes a text, or the options of `tooltip_component`, for example `tooltip: { text: "Save the draft", placement: :right }`.
+### Changed
+- The tooltip uses CSS anchor positioning with `position: fixed`. An app that finds the tooltip by the class `group`, `group-hover:visible` or `absolute` must use `role="tooltip"` in its place.
+### Fixed
+- The frame of a table or a list no longer cuts off a tooltip.
+- A tooltip no longer stays open after a mouse click on its element. The keyboard focus still opens it.
+- A tooltip no longer opens when the pointer is on an outer element that has the class `group`, such as an open `collapsible_message_component`.
+
 ## [0.6.8] - 2026-12-27
 ### Added
 - `--whose-secondary-hover`: the fill of the secondary button on hover. It is `--whose-accent-soft` unless the theme sets it.
@@ -282,7 +293,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.8...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.9...HEAD
+[0.6.9]: https://github.com/waywho/whose-components/compare/v0.6.8...v0.6.9
 [0.6.8]: https://github.com/waywho/whose-components/compare/v0.6.7...v0.6.8
 [0.6.7]: https://github.com/waywho/whose-components/compare/v0.6.6...v0.6.7
 [0.6.6]: https://github.com/waywho/whose-components/compare/v0.6.5...v0.6.6
