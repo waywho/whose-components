@@ -8,7 +8,7 @@ class Whose::IconButtonComponent < ViewComponent::Base
     @button = Whose::ButtonComponent.new(
       **button_options,
       size:,
-      tooltip:,
+      tooltip: tooltip.is_a?(Hash) ? { text: label, **tooltip } : tooltip,
       aria: { label:, **button_options[:aria].to_h },
       class: Whose.merge_classes(PADDING_CLASSES[size.to_sym], button_options[:class])
     )

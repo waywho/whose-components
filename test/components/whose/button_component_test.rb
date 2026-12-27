@@ -129,9 +129,9 @@ class Whose::ButtonComponentTest < ViewComponent::TestCase
   end
 
   def test_full_button_with_a_tooltip_fills_its_container
-    render_inline(Whose::ButtonComponent.new(full: true, tooltip: "Save the draft")) { "Save" }
+    render_inline(Whose::ButtonComponent.new(full: true, tooltip: { text: "Save the draft", class: "mt-2" })) { "Save" }
 
-    assert_selector "span.w-full > button.w-full"
+    assert_selector "span.w-full.mt-2 > button.w-full"
   end
 
   def test_button_rejects_unknown_variant

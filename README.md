@@ -311,6 +311,8 @@ A tooltip shows a short text when the pointer is on an element or the element ha
 = button_component(tooltip: { text: "Save the draft", placement: :right }) { "Save" }
 ```
 
+The tooltip puts a `<span>` around the button. Give that element the classes for a margin or the position in a row, for example `tooltip: { text: "Save the draft", class: "ml-auto" }`. On an `icon_button_component`, `tooltip: { class: "ml-auto" }` keeps the label as the text.
+
 `tooltip_component` wraps any other component or element. Give the `id` of the tooltip to the element in the block, so that a screen reader reads the text:
 
 ```haml

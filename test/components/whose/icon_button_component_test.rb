@@ -18,6 +18,12 @@ class Whose::IconButtonComponentTest < ViewComponent::TestCase
     assert_selector "button[aria-label=Delete][aria-describedby='#{tooltip[:id]}']"
   end
 
+  def test_tooltip_options_without_a_text_keep_the_label
+    render_inline(Whose::IconButtonComponent.new(icon: "trash", label: "Delete", tooltip: { id: "hint", placement: :left }))
+
+    assert_selector "span#hint [role=tooltip]", text: "Delete"
+  end
+
   def test_padding_is_the_same_on_all_sides
     render_inline(Whose::IconButtonComponent.new(icon: "trash", label: "Delete"))
 
