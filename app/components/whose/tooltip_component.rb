@@ -2,6 +2,7 @@
 
 # The gap uses margin, so a pointer that moves onto the tooltip hides it.
 # The position is fixed, because the frame of a table or a list cuts off a tooltip with an absolute position.
+# The scope keeps each tooltip at its own element when JavaScript copies the markup, for example two rows from one template.
 class Whose::TooltipComponent < ViewComponent::Base
   PLACEMENTS = {
     top: "bottom-[anchor(top)] left-[anchor(center)] -translate-x-1/2 mb-2",
@@ -24,7 +25,7 @@ class Whose::TooltipComponent < ViewComponent::Base
   def attributes
     @html_attributes.merge(
       class: Whose.merge_classes(BASE_CLASSES, @html_attributes[:class]),
-      style: [ "anchor-name: --#{id}", @html_attributes[:style] ].compact.join("; ")
+      style: [ "anchor-name: --#{id}; anchor-scope: --#{id}", @html_attributes[:style] ].compact.join("; ")
     )
   end
 end
