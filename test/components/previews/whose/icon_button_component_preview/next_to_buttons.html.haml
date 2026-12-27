@@ -1,0 +1,7 @@
+.flex.flex-col.gap-4
+  .flex.gap-2
+    = button_component { "Save" }
+    = icon_button_component(icon: "trash", label: "Delete", variant: :danger)
+  .flex.gap-2
+    = button_component(size: :sm) { "Save" }
+    = icon_button_component(icon: "trash", label: "Delete", variant: :danger, size: :sm)

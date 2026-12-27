@@ -3,7 +3,7 @@
   - row.with_cell { badge_component(variant: :positive) { "Done" } }
   - row.with_cell("List Launchd on a directory of European software, with a long title that wraps to a second line")
   - row.with_cell("Alice Smith")
-  - row.with_cell(class: "text-right") { button_component(variant: :secondary, size: :sm) { "Edit" } }
+  - row.with_cell(class: "text-right") { icon_button_component(icon: "trash", label: "Delete", tooltip: "Delete this action", variant: :danger, size: :sm) }
 = table_row_component(id: "action_2") do |row|
   - row.with_cell { badge_component { "To do" } }
   - row.with_cell("Post in the weekly thread")
