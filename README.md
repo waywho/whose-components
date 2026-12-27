@@ -92,11 +92,11 @@ The error messages are plain English, for example "Enter a value." in place of "
 ## View helpers
 Each component has a view helper. The helper name is the component class name in snake case, without `Whose`. The helper takes the same arguments and block as the component.
 
-- `button_component`, `link_component`, `badge_component`, `card_component`
+- `button_component`, `icon_button_component`, `link_component`, `badge_component`, `card_component`
 - `flash_component`, `page_header_component`, `list_component`, `list_row_component`
 - `modal_component`, `offcanvas_component`, `tooltip_component`, `dropdown_component`, `combobox_component`
 - `nav_component`, `nav_item_component`, `pagination_component`, `skeleton_component`
-- `table_component`, `table_row_component`, `message_component`, `icon_component`
+- `table_component`, `table_row_component`, `message_component`, `collapsible_message_component`, `icon_component`
 
 ```erb
 <%= card_component do |card| %>
@@ -186,10 +186,13 @@ The auth flow never shows whether an email address has an account. Sign-in, sign
 The theme tokens are CSS variables with the prefix `--whose-`, defined in `:root`. Dark mode redefines the colour variables under `prefers-color-scheme: dark`. The variables are:
 
 - Colours: `--whose-canvas`, `--whose-surface`, `--whose-subtle`, `--whose-fg`, `--whose-muted`, `--whose-border`, `--whose-accent`, `--whose-on-accent`, `--whose-accent-soft`, `--whose-accent-text`
-- Status colours: `--whose-positive`, `--whose-negative` and `--whose-warning`, each with a `-soft` variant
+- Status colours: `--whose-positive`, `--whose-negative`, `--whose-warning` and `--whose-info`, each with a `-soft` variant
 - `--whose-field-border`: the edge of an input, a select, a checkbox, a radio button and the secondary button. It is `--whose-border` unless the theme sets it. A theme with a light `--whose-border` sets a darker value here, so that a field edge has 3:1 contrast.
 - `--whose-secondary`: the fill of the secondary button. It is `--whose-subtle` unless the theme sets it.
 - `--whose-secondary-border`: the edge of the secondary button. It is `--whose-field-border` unless the theme sets it. Set it to `transparent` for a secondary button with no edge.
+- `--whose-secondary-hover`: the fill of the secondary button on hover. It is `--whose-accent-soft` unless the theme sets it.
+- `--whose-secondary-hover-text`: the text of the secondary button on hover. It is `--whose-accent-text` unless the theme sets it.
+- `--whose-secondary-hover-border`: the edge of the secondary button on hover. It is `transparent` unless the theme sets it.
 - `--whose-skeleton`: the colour of the `skeleton_component` bars. It is `--whose-border` unless the theme sets it.
 
 - `--whose-box-border`: the edge of a card, a list, a table and a modal. It is `--whose-border` unless the theme sets it.
@@ -264,39 +267,82 @@ The theme has two font roles. Each role is a token and a Tailwind class:
   The app keeps its data in the browser.
 ```
 
-- `variant:` is `:neutral` (default), `:positive`, `:negative` or `:warning`. An unknown variant raises `ArgumentError`.
+- `variant:` is `:neutral` (default), `:positive`, `:negative`, `:warning` or `:info`. An unknown variant raises `ArgumentError`.
 - The block is the content. With no content, the component renders nothing.
 - A `:negative` message has `role="alert"`. The other variants have `role="status"`.
 - Use `flash_component` for a toast after an action. Use `message_component` for a message that stays in the page.
+
+`collapsible_message_component` is a message box that opens and closes. It is a `<details>` element, so it needs no JavaScript. The box is closed when the page loads, and it shows only the icon and the title. A click on the title row opens the box and shows the content below the title.
+
+```haml
+= collapsible_message_component(title: "Why we ask for your address", variant: :info) do
+  The form needs the address of the land.
+```
+
+- `title:` is the text in the title row. It is necessary.
+- `variant:` takes the same values as `message_component`, with the same colours and icons. An unknown variant raises `ArgumentError`.
+- By default, a chevron on the right turns when the box opens.
+- Give `expand_label:` to show a text link on the right in place of the chevron, for example `"Show details"`. `collapse_label:` is the text when the box is open, for example `"Hide"`. Without `collapse_label:`, the box shows `expand_label:` in the two states.
+- Other HTML attributes go to the `<details>` element. Give `open: true` to show the box open when the page loads.
 
 ## Icons
 `icon_component` renders a [Phosphor](https://phosphoricons.com) icon as an inline SVG. The icon uses the text color.
 
 ```haml
-= button_component(variant: :secondary, aria: { label: "Undo" }) do
-  = icon_component("arrow-counter-clockwise")
+= icon_component("arrow-counter-clockwise")
 ```
 
 - The first argument is the icon name, such as `"check"` or `"arrow-clockwise"`. The gem has 186 icons in `vendor/icons/`. The Lookbook preview "All icons" shows them. An unknown name raises `ArgumentError`.
 - `size:` is `:sm` (16px), `:md` (20px, default) or `:lg` (24px). An unknown size raises `ArgumentError`.
-- With no `label:`, the icon has `aria-hidden="true"`. In the example above, the button has the label, so the icon has none.
+- With no `label:`, the icon has `aria-hidden="true"`.
 - Give `label:` when no text and no parent element tells what the icon means. The icon then has `role="img"` and an `aria-label`.
 - The component reads each SVG file one time and keeps it in memory. It does not use the asset pipeline.
 
+`icon_button_component` is a square button that shows only an icon.
+
+```haml
+= icon_button_component(icon: "trash", label: "Delete", variant: :danger, type: "submit")
+```
+
+- `icon:` is the icon name. `label:` is the text for screen readers and the tooltip. The two are necessary.
+- `tooltip:` replaces the text of the tooltip, or changes its options. See "Tooltip". `tooltip: nil` removes the tooltip.
+- `size:` is `:sm` or `:md` (default). The button is as high as a `button_component` of the same size.
+- The other options are the options of `button_component`, such as `variant:`, `href:` and `disabled:`.
+
+## Tooltip
+A tooltip shows a short text when the pointer is on an element or the element has the keyboard focus. `button_component` and `icon_button_component` take it as an option:
+
+```haml
+= button_component(tooltip: "Save the draft") { "Save" }
+= button_component(tooltip: { text: "Save the draft", placement: :right }) { "Save" }
+```
+
+The tooltip puts a `<span>` around the button. Give that element the classes for a margin or the position in a row, for example `tooltip: { text: "Save the draft", class: "ml-auto" }`. On an `icon_button_component`, `tooltip: { class: "ml-auto" }` keeps the label as the text.
+
+`tooltip_component` wraps any other component or element. Give the `id` of the tooltip to the element in the block, so that a screen reader reads the text:
+
+```haml
+= tooltip_component(text: "Open the settings") do |tooltip|
+  = link_component(href: settings_path, aria: { describedby: tooltip.id }) { "Settings" }
+```
+
+- `placement:` is `:top` (default), `:bottom`, `:left` or `:right`. An unknown placement raises `ArgumentError`.
+- The tooltip uses CSS anchor positioning, so the frame of a table or a list does not cut it off. It needs no JavaScript.
+
 ## Pagination
-`pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43. The gem does not depend on Pagy. Add `gem "pagy", "~> 43"` to your Gemfile.
+`pagination_component(pagy: @pagy, item_name: "action")` renders `@pagy.info_tag` and `@pagy.series_nav`, so it needs Pagy 43 or later. The gem does not depend on Pagy. Add `gem "pagy", ">= 43"` to your Gemfile.
 
 - The count text is on the left, for example "Displaying 5 actions" or "Displaying actions 21-30 of 95 in total". Give `item_name:` in the singular. Without it, the text says "items".
 - The page links are on the right. The component shows them only when there is more than one page.
 - An app that cannot use Pagy 43 can use Pagy 9, for example an app with a gem that needs `pagy < 10`. The component then calls the `pagy_info` and `pagy_nav` helpers, so add `include Pagy::Frontend` to `ApplicationHelper`.
 
 ## Table
-`table_component` is a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, such as `minmax(0, 2fr)`, and the default is `auto`. A table with no header raises `ArgumentError`.
+`table_component` is a CSS grid with ARIA table roles. Each `with_header` adds one column. Its `width:` is a grid track, such as `minmax(8rem, 2fr)`, and the default is `auto`. A table with no header raises `ArgumentError`.
 
 ```haml
 = table_component(id: "actions", pagy: @pagy, item_name: "action", empty: "No actions yet.") do |table|
   - table.with_header "Status"
-  - table.with_header "Action", width: "minmax(0, 2fr)"
+  - table.with_header "Action", width: "minmax(8rem, 2fr)"
   - table.with_header
   = render @actions
 ```
@@ -310,6 +356,9 @@ The theme has two font roles. Each role is a token and a Tailwind class:
 ```
 
 - The rows are the content of the table. Render each row with `table_row_component`, in the page or alone in a Turbo Stream. A row is a subgrid, so its cells line up with the headers.
+- An `auto` column is never narrower than its longest word or its button. When the columns do not fit, the table scrolls sideways. But Chinese text in a cell can break between any two characters, so use `width: "max-content"` for a short Chinese text that must stay on one line.
+- In a column with its own minimum, such as `minmax(8rem, 2fr)`, a word in plain text breaks when it does not fit. A badge or a button does not break, so put it in an `auto` column. A `minmax(0, 2fr)` column can shrink to nothing on a phone, and each character then goes on its own line, so give the column a minimum.
+- Text with the class `truncate` inside a cell makes an `auto` column as wide as the full text. Use `row.with_cell(class: "min-w-0")` to cut the text off.
 - The rows are in an element with the `id` of the table, so `turbo_stream.prepend "actions", action` adds a row.
 - With `pagy:`, the table shows a `pagination_component` above the rows and one below them. The one above has the id `actions_pagination`, and the one below has the id `actions_pagination_bottom`. A Turbo Stream can replace each one there.
 - `pagination: :top` shows it only above the rows, and `pagination: :bottom` only below. The default is `:both`. An unknown value raises `ArgumentError`.

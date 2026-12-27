@@ -1,5 +1,3 @@
 .flex.items-center.gap-2
-  = button_component(variant: :secondary, aria: { label: "Undo" }) do
-    = icon_component("arrow-counter-clockwise")
-  = button_component(variant: :secondary, aria: { label: "Redo" }) do
-    = icon_component("arrow-clockwise")
+  = icon_button_component(icon: "arrow-counter-clockwise", label: "Undo", variant: :secondary)
+  = icon_button_component(icon: "arrow-clockwise", label: "Redo", variant: :secondary)

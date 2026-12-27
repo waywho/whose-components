@@ -31,6 +31,10 @@ class Whose::ButtonComponentPreview < ViewComponent::Preview
     button_component(href: "/lookbook") { "Link" }
   end
 
+  def with_tooltip
+    button_component(tooltip: { text: "Save the draft", placement: :right }) { "Save" }
+  end
+
   def disabled
     button_component(disabled: true) { "Disabled" }
   end

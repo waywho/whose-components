@@ -1,0 +1,10 @@
+%details{ attributes }
+  %summary{ class: "flex list-none items-start gap-3 rounded-box p-3 group-open:rounded-b-none hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden" }
+    = render icon
+    %strong.min-w-0.flex-1= @title
+    - if @expand_label
+      %span{ class: "shrink-0 text-sm leading-6 underline group-open:hidden #{icon_class}" }= @expand_label
+      %span{ class: "hidden shrink-0 text-sm leading-6 underline group-open:inline #{icon_class}" }= @collapse_label
+    - else
+      = render chevron
+  %div{ class: "pr-3 pb-3 pl-11" }= content

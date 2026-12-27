@@ -25,7 +25,7 @@ class Whose::TooltipComponentTest < ViewComponent::TestCase
   def test_tooltip_passes_html_attributes_through
     render_inline(Whose::TooltipComponent.new(text: "Help", id: "x", data: { turbo_frame: "y" }, class: "extra")) { "Save" }
 
-    assert_selector "span#x.extra.group[data-turbo-frame='y']"
+    assert_selector "span#x.extra.group\\/tooltip[data-turbo-frame='y']"
   end
 
   def test_each_tooltip_has_its_own_id
@@ -41,10 +41,18 @@ class Whose::TooltipComponentTest < ViewComponent::TestCase
     assert_match(/\Awhose-tooltip-\h+\z/, page.find("[role=tooltip]", visible: :all)[:id])
   end
 
-  def test_tooltip_shows_on_hover_and_focus_only
+  def test_tooltip_shows_only_on_hover_and_keyboard_focus_of_its_own_wrapper
     render_inline(Whose::TooltipComponent.new(text: "Help")) { "Save" }
 
-    assert_selector "[role=tooltip].invisible.group-hover\\:visible.group-focus-within\\:visible"
+    assert_selector ".group\\/tooltip > [role=tooltip].invisible.group-hover\\/tooltip\\:visible.group-has-focus-visible\\/tooltip\\:visible"
+  end
+
+  def test_tooltip_is_anchored_to_its_wrapper
+    render_inline(Whose::TooltipComponent.new(text: "Help", style: "color: red")) { "Save" }
+
+    id = page.find("[role=tooltip]")[:id]
+
+    assert_selector "span[style='anchor-name: --#{id}; color: red'] > [role=tooltip].fixed[style='position-anchor: --#{id}']"
   end
 
   def test_placements_use_different_positions

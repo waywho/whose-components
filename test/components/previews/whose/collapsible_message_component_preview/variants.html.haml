@@ -1,0 +1,4 @@
+.flex.flex-col.gap-4
+  - %i[neutral positive negative warning info].each do |variant|
+    = collapsible_message_component(title: "Why we ask for your address", variant:) do
+      The form needs the address of the land. You find it on the land title deed.

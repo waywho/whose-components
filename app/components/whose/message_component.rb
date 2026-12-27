@@ -6,19 +6,22 @@ class Whose::MessageComponent < ViewComponent::Base
     neutral: "bg-surface border-border",
     positive: "bg-positive-soft border-positive",
     negative: "bg-negative-soft border-negative",
-    warning: "bg-warning-soft border-warning"
+    warning: "bg-warning-soft border-warning",
+    info: "bg-info-soft border-info"
   }.freeze
   ICON_CLASSES = {
     neutral: "text-muted",
     positive: "text-positive",
     negative: "text-negative",
-    warning: "text-warning"
+    warning: "text-warning",
+    info: "text-info"
   }.freeze
   ICONS = {
     neutral: "info",
     positive: "check-circle",
     negative: "warning-octagon",
-    warning: "warning"
+    warning: "warning",
+    info: "info"
   }.freeze
 
   def initialize(variant: :neutral, **html_attributes)

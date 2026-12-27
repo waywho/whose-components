@@ -36,9 +36,12 @@ end
 
 auth = ARGV.include?("--auth") || (!ARGV.include?("--no-auth") && yes?("Add sign-in? (y/n)"))
 
+# Rails 8.1.4.1 writes `gem "image_processing", "~> 1.2"`, which keeps the app off image_processing 2.
+gsub_file "Gemfile", /^((?:# )?gem "(?!rails")[^"]+")(?:, "[^"]+")+/, '\1'
+
 gem "haml-rails"
 gem "view_component"
-gem "pagy", "~> 43"
+gem "pagy"
 if gem_path
   gem "whose-components", path: gem_path
 elsif template_ref
