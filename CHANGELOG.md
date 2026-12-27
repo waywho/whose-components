@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.8] - 2026-12-27
+### Added
+- `--whose-secondary-hover`: the fill of the secondary button on hover. It is `--whose-accent-soft` unless the theme sets it.
+- `--whose-secondary-hover-text`: the text of the secondary button on hover. It is `--whose-accent-text` unless the theme sets it.
+- `--whose-secondary-hover-border`: the edge of the secondary button on hover. It is `transparent` unless the theme sets it.
+### Changed
+- The secondary button no longer uses `hover:opacity-90`. On an almost white button, that hover was not visible. The default hover is now the same as the hover of the `invisible` button. Every app that uses the gem gets it after an update.
+
 ## [0.6.7] - 2026-12-24
 ### Added
 - A merge rule in the `Workflow` section of the app template's `CLAUDE.md`. If the owner did not ask for the merge, Claude gives the pull request link. Claude then asks for confirmation before it merges. Auto-merge follows the same rule.
@@ -274,7 +282,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An app template for `rails new` with the flags `--auth`, `--no-auth`, `--root controller#action` and `--component-gem-path`. It makes the first commit and prints the GitHub steps.
 - `bin/install-railsrc` writes the template defaults into `~/.railsrc`.
 
-[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.7...HEAD
+[Unreleased]: https://github.com/waywho/whose-components/compare/v0.6.8...HEAD
+[0.6.8]: https://github.com/waywho/whose-components/compare/v0.6.7...v0.6.8
 [0.6.7]: https://github.com/waywho/whose-components/compare/v0.6.6...v0.6.7
 [0.6.6]: https://github.com/waywho/whose-components/compare/v0.6.5...v0.6.6
 [0.6.5]: https://github.com/waywho/whose-components/compare/v0.6.4...v0.6.5
