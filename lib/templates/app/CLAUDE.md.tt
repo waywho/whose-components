@@ -73,8 +73,11 @@ runs the full suite first, such as `superpowers:using-git-worktrees`.
   and the side effects. They never check the rendered markup. Test markup in a
   component test.
 - System tests check what a user can do: click, navigate, submit, open a menu.
-  A test that only checks that content is on the page belongs in a component
-  test.
+  After the sign-in, a person must act, and the test checks the result of that
+  action. A test that only checks that content is on the page belongs in a
+  component test or a view test.
+- A test that needs a browser for another reason, such as the size of a printed
+  page, is an exception. Give the reason in a comment.
 - In a system test, never select by a Tailwind class, and never assert styling.
   Select by a role, a label, the text, or an `id` or `data-*` attribute that
   the page already needs for its own work, such as an `aria-describedby`
